@@ -1,0 +1,11 @@
+{
+  "cpus": 1,
+  "memory_mib": 128,
+  "command": "usertests",
+  "upstream_commit": "fa2ddcb7ca87a77af579380a6eafd5aff163b44f",
+  "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+  "gcc": "riscv64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "status": "PASS",
+  "log": "baseline-20261206-232610-628171.log",
+  "elapsed_seconds": 169.97
+}

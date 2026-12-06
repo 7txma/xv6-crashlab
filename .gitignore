@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Local baseline outputs
+/results/
+__pycache__/
+*.pyc
+/xv6/test-xv6.out

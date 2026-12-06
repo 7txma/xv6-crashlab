@@ -1,2 +1,35 @@
 # xv6-crashlab
-基于 xv6 的文件系统崩溃一致性验证与故障诊断项目，旨在实现可控崩溃注入、自动化一致性检查、故障复现与最小反例生成，用于操作系统原理实验与研究。
+
+面向 xv6 文件系统的崩溃一致性验证与故障诊断。
+
+第一阶段：未修改的官方 xv6 基线、环境搭建、完整 usertests 回归。
+故障注入、一致性检查与反例缩减为后续目标，尚未实现。
+
+## 运行
+
+在 Linux/WSL 2 中，从仓库根目录运行：
+
+```bash
+python3 scripts/baseline.py
+```
+
+默认单核、128 MiB、完整 usertests、900秒超时。结果保存至 results/。
+每次复制磁盘到临时目录，结束后清理副本；此脚本不用于保留崩溃现场。
+手动运行过 xv6 后，先执行 `make -C xv6 clean` 再做正式基线测试，以重建镜像。
+
+交互运行：`cd xv6` 后执行 `make qemu CPUS=1`，Ctrl-a 然后 x 退出。
+
+## 目录与来源
+
+- xv6/：git subtree 导入，保留上游提交历史和原始 LICENSE。
+- UPSTREAM_COMMIT：固定上游提交。
+- scripts/baseline.py：自动编译、启动及测试，记录工具版本和日志。
+- docs/setup.md：安装与复现说明。
+- docs/stage1.md：验收记录和下一步。
+
+上游：https://github.com/mit-pdos/xv6-riscv ，分支 riscv。
+课程：https://pdos.csail.mit.edu/6.1810/ 。
+上游已有日志恢复、孤儿文件恢复和 test-xv6.py 崩溃测试，不属于本队贡献。
+本项目后续拟聚焦确定性注入、检查判据、自动诊断与最小反例。
+usertests 通过不证明崩溃一致性。
+根目录 LICENSE 适用于新增部分，原始 xv6/LICENSE 需保留。
