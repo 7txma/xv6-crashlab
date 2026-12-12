@@ -37,3 +37,13 @@ crashcase 先创建 clfile，再写入短固定内容；这是两个独立事务
 用户 write → sys_write/sysfile.c → filewrite/file.c（大写可分事务）→ writei/fs.c → log_write/log.c（缓存记录及 pin）。end_op 在没有其他活动操作时提交：write_log → write_head（提交点）→ install_trans → 清空 write_head。bwrite/bio.c 通过 virtio_disk_rw 提交块写，完成中断确认；开机 initlog → recover_from_log 读取已提交日志并重放，再清空头。创建和数据写各有自己的事务，不能把整个 workload 当作单次原子操作。
 
 本机可执行的宿主测试：`python -m unittest discover -s scripts -p test_stage2.py -v`。这些测试验证检查器对合成损坏的识别及源码补丁锚点，不替代 RISC-V 编译和 QEMU 实验。
+
+## 补充：固定用例反例自动缩减
+
+运行 `python3 scripts/reduce_case.py`。脚本对空序列、仅 create、create + write 三种满足依赖的子序列分别重新构建并执行正常/缺陷版本的控制组和全部写完成点。write 依赖 create 打开的文件描述符，单独 write 不属于本用例的合法子序列。控制组分别要求文件不存在、空文件和完整内容。
+
+按“版本 + 故障类别”保持失败，先最小化操作数，再最小化写完成前缀；不把超时或未分类错误当作缩减成功。空序列必须跑过控制组；无失败候选的 campaign.status=FAIL 仅表示没有检出植入缺陷，缩减器仍将其作为合法的非复现候选。任何正常版本失败则中止。最终 `reduction.json` 保存候选范围和每类最小反例；各候选目录保留完整报告、日志和镜像。此穷举只证明固定两操作用例内最小，不覆盖任意操作序列。
+
+2026-12-13 本机 WSL2/QEMU 实测通过，结果见 [reduction.json](validation/reduction-20261213/reduction.json)。空序列两个控制组通过；仅创建的正常组 8/8 点通过，缺陷组 9 点中第 6 点出现 inode 不可达；完整序列正常组 16/16 点通过，缺陷组 18 点中第 6、15、16 点失败。共检查 51 个崩溃点及 6 个控制组。inode 不可达反例缩减为 1 个操作、第 6 次写完成；位图不一致仍需 2 个操作，最早为第 15 次写完成。
+
+本次扩展了用户程序，初始镜像布局随之变化，位图错误块号由旧实验的 1034 变为 1035；内核哈希未变。镜像和构建现场保存在本地 `results/reduction-20261213-005852`；归档保留三组报告、全部串口日志及缩减结论，不包含镜像。

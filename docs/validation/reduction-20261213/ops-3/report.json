@@ -1,0 +1,316 @@
+{
+  "model": "atomic 1024-byte completed writes, ordered, single CPU",
+  "qemu_cache": "directsync",
+  "base_sha256": "69c281af0d2fc1bf5659e603e008a10713a0a61623d23b8f96a1241b23106ab1",
+  "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95",
+  "operations": 3,
+  "cases": [
+    {
+      "variant": "normal",
+      "cut": 1,
+      "block": 3,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "f62b56cebd071d7334016b830d8e510ceb702dcba117298bd2a1ffa393c69cb1",
+      "crash_image": "normal/cut-001.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 2,
+      "block": 4,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "041d93bf36372ff020f415a7fae8261b370c0338c8e1d79d40b0dcbba9746804",
+      "crash_image": "normal/cut-002.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 3,
+      "block": 5,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "041d93bf36372ff020f415a7fae8261b370c0338c8e1d79d40b0dcbba9746804",
+      "crash_image": "normal/cut-003.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 4,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "617d6d71eda32da761a92ab5938f40dba48691e7be2033c97814ea35b09ace97",
+      "crash_image": "normal/cut-004.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 5,
+      "block": 34,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "1beaa306662c33c162e3ab653c43a989c7644359aa6b32a7c36db7ec48cb3ee0",
+      "crash_image": "normal/cut-005.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 6,
+      "block": 47,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "03f434f87d0ddba706f83fee353ec6cbbed025273060ae38567c20b8e4e6aeb9",
+      "crash_image": "normal/cut-006.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 7,
+      "block": 33,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "03f434f87d0ddba706f83fee353ec6cbbed025273060ae38567c20b8e4e6aeb9",
+      "crash_image": "normal/cut-007.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 8,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "b751f2198cc9e56ab9059036443551594f2683e61cb3a7e906c5f4d601719c76",
+      "crash_image": "normal/cut-008.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 9,
+      "block": 3,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "856c5c30034926b112d662e647ef0f9b57626f1da43604260f2ae51f13c85781",
+      "crash_image": "normal/cut-009.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 10,
+      "block": 4,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "5e591bf51aa7636c06c71ee4887aa25216c2ecdc8e5427aa373d64493017ff28",
+      "crash_image": "normal/cut-010.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 11,
+      "block": 5,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "440418f1a4bcea3c26fab6e3341f56d57fbdda3b35f28e34825c0fb40183d152",
+      "crash_image": "normal/cut-011.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 12,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "e196f61d0a68bd064ed6a6d146d516dce8ed218293ab98bc38d887f09809cff2",
+      "crash_image": "normal/cut-012.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 13,
+      "block": 46,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "c95c9135217bbf8924056e9de8379183d781dacb3141c049671d0be8610ba8cb",
+      "crash_image": "normal/cut-013.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 14,
+      "block": 1035,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "c38a380f05975a283f1ae4b33817a04a786cdf683038a789898bbad10576b0b0",
+      "crash_image": "normal/cut-014.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 15,
+      "block": 34,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "218f257875d5866da650c463414e273b22a72b8d05cf8e022d175a29caed304c",
+      "crash_image": "normal/cut-015.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 16,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "6c4ec4d4697f13441f34f404623c7bf4493cb77c98f2b36294e52d57d7333cc3",
+      "crash_image": "normal/cut-016.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 1,
+      "block": 3,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "f62b56cebd071d7334016b830d8e510ceb702dcba117298bd2a1ffa393c69cb1",
+      "crash_image": "early-clear/cut-001.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 2,
+      "block": 4,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "041d93bf36372ff020f415a7fae8261b370c0338c8e1d79d40b0dcbba9746804",
+      "crash_image": "early-clear/cut-002.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 3,
+      "block": 5,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "041d93bf36372ff020f415a7fae8261b370c0338c8e1d79d40b0dcbba9746804",
+      "crash_image": "early-clear/cut-003.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 4,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "617d6d71eda32da761a92ab5938f40dba48691e7be2033c97814ea35b09ace97",
+      "crash_image": "early-clear/cut-004.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 5,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "041d93bf36372ff020f415a7fae8261b370c0338c8e1d79d40b0dcbba9746804",
+      "crash_image": "early-clear/cut-005.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 6,
+      "block": 34,
+      "status": "FAIL",
+      "detail": "unreachable allocated inode",
+      "crash_sha256": "bd0d49d8ccafdce22709687c77e472dc807a177044df53b2fdf880842cd0e029",
+      "crash_image": "early-clear/cut-006.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 7,
+      "block": 47,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "b751f2198cc9e56ab9059036443551594f2683e61cb3a7e906c5f4d601719c76",
+      "crash_image": "early-clear/cut-007.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 8,
+      "block": 33,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "b751f2198cc9e56ab9059036443551594f2683e61cb3a7e906c5f4d601719c76",
+      "crash_image": "early-clear/cut-008.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 9,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "b751f2198cc9e56ab9059036443551594f2683e61cb3a7e906c5f4d601719c76",
+      "crash_image": "early-clear/cut-009.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 10,
+      "block": 3,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "856c5c30034926b112d662e647ef0f9b57626f1da43604260f2ae51f13c85781",
+      "crash_image": "early-clear/cut-010.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 11,
+      "block": 4,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "5e591bf51aa7636c06c71ee4887aa25216c2ecdc8e5427aa373d64493017ff28",
+      "crash_image": "early-clear/cut-011.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 12,
+      "block": 5,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "440418f1a4bcea3c26fab6e3341f56d57fbdda3b35f28e34825c0fb40183d152",
+      "crash_image": "early-clear/cut-012.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 13,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "e196f61d0a68bd064ed6a6d146d516dce8ed218293ab98bc38d887f09809cff2",
+      "crash_image": "early-clear/cut-013.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 14,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS empty",
+      "crash_sha256": "8386912b5282304c62fae2277d4f2f1e6d37c42d452ee1eaf5e62904a1629958",
+      "crash_image": "early-clear/cut-014.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 15,
+      "block": 46,
+      "status": "FAIL",
+      "detail": "bitmap mismatch at block 1035",
+      "crash_sha256": "e65b0768c0ec4241f450b2b22a5cb18af602f2b978fdf3612cfc4b03c48ff37e",
+      "crash_image": "early-clear/cut-015.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 16,
+      "block": 1035,
+      "status": "FAIL",
+      "detail": "bitmap mismatch at block 1035",
+      "crash_sha256": "9781e5cbdf4f2c432b8ead9df9e84ab5c86050253c21d87fa6d7c3ad4b5268fc",
+      "crash_image": "early-clear/cut-016.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 17,
+      "block": 34,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "6c4ec4d4697f13441f34f404623c7bf4493cb77c98f2b36294e52d57d7333cc3",
+      "crash_image": "early-clear/cut-017.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 18,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS full",
+      "crash_sha256": "6c4ec4d4697f13441f34f404623c7bf4493cb77c98f2b36294e52d57d7333cc3",
+      "crash_image": "early-clear/cut-018.img"
+    }
+  ],
+  "status": "PASS"
+}

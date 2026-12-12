@@ -1,0 +1,135 @@
+{
+  "source_report_sha256": "022f097935fea9c3d87fb3f145f1c9bf8b4c28bde2638df989d89aa8abaca4c8",
+  "model": "atomic 1024-byte completed writes, ordered, single CPU",
+  "verification": "image-hashes-and-recovered-structure",
+  "cases": 34,
+  "failures": 3,
+  "findings": [
+    {
+      "variant": "early-clear",
+      "signature": "bitmap-mismatch",
+      "failing_cuts": [
+        15,
+        16
+      ],
+      "shortest_prefix": 15,
+      "detail": "bitmap mismatch at block 1035",
+      "crash_image": "early-clear/cut-015.img",
+      "crash_sha256": "e65b0768c0ec4241f450b2b22a5cb18af602f2b978fdf3612cfc4b03c48ff37e",
+      "writes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          34
+        ],
+        [
+          7,
+          47
+        ],
+        [
+          8,
+          33
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          15,
+          46
+        ]
+      ],
+      "reproduction": {
+        "command": "crashcase run 15 1 3",
+        "recovery_command": "crashcase check",
+        "base_sha256": "69c281af0d2fc1bf5659e603e008a10713a0a61623d23b8f96a1241b23106ab1",
+        "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95"
+      },
+      "committed_log_entries_at_crash": 0
+    },
+    {
+      "variant": "early-clear",
+      "signature": "unreachable-inode",
+      "failing_cuts": [
+        6
+      ],
+      "shortest_prefix": 6,
+      "detail": "unreachable allocated inode",
+      "crash_image": "early-clear/cut-006.img",
+      "crash_sha256": "bd0d49d8ccafdce22709687c77e472dc807a177044df53b2fdf880842cd0e029",
+      "writes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          34
+        ]
+      ],
+      "reproduction": {
+        "command": "crashcase run 6 1 3",
+        "recovery_command": "crashcase check",
+        "base_sha256": "69c281af0d2fc1bf5659e603e008a10713a0a61623d23b8f96a1241b23106ab1",
+        "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95"
+      },
+      "committed_log_entries_at_crash": 0
+    }
+  ],
+  "minimality": "Exhaustive shortest completed-write prefix per variant/signature for this fixed workload; no operation deletion or new guest replay."
+}

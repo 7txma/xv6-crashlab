@@ -125,7 +125,9 @@ def boot(kernel, image, command, log, timeout):
             proc.wait()
 
 
-def campaign(out, timeout):
+def campaign(out, timeout, operations=3):
+    if operations not in (0, 1, 3):
+        raise ValueError('write requires create; valid operation masks: 0, 1, 3')
     tree = out / 'build'
     prepare(tree)
     with (out / 'build.log').open('wb') as f:
@@ -135,26 +137,27 @@ def campaign(out, timeout):
     base = tree / 'fs.img'
     report = {'model': 'atomic 1024-byte completed writes, ordered, single CPU',
               'qemu_cache': 'directsync', 'base_sha256': sha(base),
-              'kernel_sha256': sha(kernel), 'cases': []}
+              'kernel_sha256': sha(kernel), 'operations': operations, 'cases': []}
     for variant, bug in [('normal', 0), ('early-clear', 1)]:
         directory = out / variant
         directory.mkdir()
         control = directory / 'control.img'
         shutil.copyfile(base, control)
-        trace = boot(kernel, control, f'crashcase run 0 {bug}', directory / 'control.log', timeout)
+        trace = boot(kernel, control, f'crashcase run 0 {bug} {operations}', directory / 'control.log', timeout)
         if 'CL_DONE' not in trace:
             raise RuntimeError('control workload did not complete')
         writes = re.findall(r'CL_WRITE (\d+) (\d+)', trace)
-        if not writes or [int(n) for n, _ in writes] != list(range(1, len(writes) + 1)):
+        if (not writes and operations != 0) or [int(n) for n, _ in writes] != list(range(1, len(writes) + 1)):
             raise RuntimeError('invalid control write sequence')
-        checked = boot(kernel, control, 'crashcase check full', directory / 'control-recovery.log', timeout)
-        if 'CL_PASS full' not in checked:
+        expected = {0: 'absent', 1: 'empty', 3: 'full'}[operations]
+        checked = boot(kernel, control, f'crashcase check {expected}', directory / 'control-recovery.log', timeout)
+        if f'CL_PASS {expected}' not in checked:
             raise RuntimeError('uncut control failed')
         check_image(control)
         for cut in range(1, len(writes) + 1):
             crash = directory / f'cut-{cut:03d}.img'
             shutil.copyfile(base, crash)
-            trace = boot(kernel, crash, f'crashcase run {cut} {bug}',
+            trace = boot(kernel, crash, f'crashcase run {cut} {bug} {operations}',
                          crash.with_suffix('.log'), timeout)
             prefix = re.findall(r'CL_WRITE (\d+) (\d+)', trace)
             if f'CL_STOP {cut}' not in trace or prefix != writes[:cut]:

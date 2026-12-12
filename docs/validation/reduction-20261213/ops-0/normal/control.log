@@ -1,0 +1,6 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ crashcase run 0 0 0
+CL_DONE
