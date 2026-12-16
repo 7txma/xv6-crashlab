@@ -1,0 +1,187 @@
+{
+  "source_report_sha256": "02ba8a4580bca3412641587c24e08a54f539887418ae68c80d53db4c4a49bf84",
+  "model": "atomic 1024-byte completed writes, ordered, single CPU",
+  "verification": "image-hashes-and-recovered-structure",
+  "cases": 25,
+  "failures": 4,
+  "findings": [
+    {
+      "variant": "early-clear",
+      "signature": "directory-links",
+      "failing_cuts": [
+        11
+      ],
+      "shortest_prefix": 11,
+      "detail": "directory 1: wrong link count",
+      "crash_image": "early-clear/cut-011.img",
+      "crash_sha256": "57863a766a0f875759e29e86bec89632e3009469f47562a90ee5706679c66e50",
+      "writes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          34
+        ],
+        [
+          9,
+          46
+        ],
+        [
+          10,
+          1036
+        ],
+        [
+          11,
+          47
+        ]
+      ],
+      "reproduction": {
+        "command": "crashcase run 11 1 8",
+        "recovery_command": "crashcase check any 8",
+        "base_sha256": "e86c0e747b3fe967a1d8954758a9ecc9cb97f6e9a962f8f935fae230f847c423",
+        "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95"
+      },
+      "committed_log_entries_at_crash": 0
+    },
+    {
+      "variant": "early-clear",
+      "signature": "directory-parent",
+      "failing_cuts": [
+        8,
+        9
+      ],
+      "shortest_prefix": 8,
+      "detail": "directory 25: invalid dot entries",
+      "crash_image": "early-clear/cut-008.img",
+      "crash_sha256": "541ac8700e136bca337cfa9c8ea2f0ed818bc00b50872da61c2f7b3052ca90a7",
+      "writes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          34
+        ]
+      ],
+      "reproduction": {
+        "command": "crashcase run 8 1 8",
+        "recovery_command": "crashcase check any 8",
+        "base_sha256": "e86c0e747b3fe967a1d8954758a9ecc9cb97f6e9a962f8f935fae230f847c423",
+        "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95"
+      },
+      "committed_log_entries_at_crash": 0
+    },
+    {
+      "variant": "early-clear",
+      "signature": "unreachable-inode",
+      "failing_cuts": [
+        10
+      ],
+      "shortest_prefix": 10,
+      "detail": "unreachable allocated inode",
+      "crash_image": "early-clear/cut-010.img",
+      "crash_sha256": "aac43dc6e513e5a2b000702568e582e12621b57ec2412d0773f5863e613304fc",
+      "writes": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          34
+        ],
+        [
+          9,
+          46
+        ],
+        [
+          10,
+          1036
+        ]
+      ],
+      "reproduction": {
+        "command": "crashcase run 10 1 8",
+        "recovery_command": "crashcase check any 8",
+        "base_sha256": "e86c0e747b3fe967a1d8954758a9ecc9cb97f6e9a962f8f935fae230f847c423",
+        "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95"
+      },
+      "committed_log_entries_at_crash": 0
+    }
+  ],
+  "minimality": "Exhaustive shortest completed-write prefix per variant/signature for this fixed workload; no operation deletion or new guest replay."
+}

@@ -43,6 +43,7 @@ def check_image(path):
         inodes[ino] = (typ, links, length, blocks)
     require(1 in inodes and inodes[1][0] == 1, 'missing root')
     edges = {}
+    directories = {}
     for ino, (typ, links, length, blocks) in inodes.items():
         if typ != 1:
             continue
@@ -64,6 +65,7 @@ def check_image(path):
                 edges.setdefault(ino, []).append(target)
         require(entries.get(b'.') == ino and entries.get(b'..') in inodes,
                 f'directory {ino}: invalid dot entries')
+        directories[ino] = entries
     seen, todo = set(), [1]
     while todo:
         ino = todo.pop()
@@ -71,6 +73,21 @@ def check_image(path):
             seen.add(ino)
             todo.extend(edges.get(ino, []))
     require(seen == set(inodes), 'unreachable allocated inode')
+    parents = {ino: [] for ino in directories}
+    for parent, entries in directories.items():
+        for name, target in entries.items():
+            if name not in (b'.', b'..') and target in directories:
+                parents[target].append(parent)
+    require(directories[1][b'..'] == 1 and not parents[1],
+            'directory 1: invalid root parent')
+    for ino, entries in directories.items():
+        if ino != 1:
+            require(len(parents[ino]) == 1 and entries[b'..'] == parents[ino][0],
+                    f'directory {ino}: wrong parent')
+        child_count = sum(1 for name, target in entries.items()
+                          if name not in (b'.', b'..') and target in directories)
+        require(inodes[ino][1] == 1 + child_count,
+                f'directory {ino}: wrong link count')
     for ino, (typ, links, _, _) in inodes.items():
         if typ != 1:
             require(refs.get(ino, 0) == links, f'inode {ino}: wrong link count')

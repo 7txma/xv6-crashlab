@@ -1,0 +1,12 @@
+
+xv6 kernel is booting
+
+recovering tail 0 dst 34
+recovering tail 1 dst 46
+recovering tail 2 dst 1036
+recovering tail 3 dst 47
+recovering tail 4 dst 33
+init: starting sh
+$ crashcase check any 8
+CL_PASS directory
+$ 

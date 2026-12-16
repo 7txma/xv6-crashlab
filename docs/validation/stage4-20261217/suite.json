@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "workloads": [
+    {
+      "mask": 0,
+      "workload": "empty",
+      "cuts": 0,
+      "failures": 0,
+      "signatures": []
+    },
+    {
+      "mask": 1,
+      "workload": "create",
+      "cuts": 17,
+      "failures": 1,
+      "signatures": [
+        "unreachable-inode"
+      ]
+    },
+    {
+      "mask": 3,
+      "workload": "create-write",
+      "cuts": 34,
+      "failures": 3,
+      "signatures": [
+        "bitmap-mismatch",
+        "unreachable-inode"
+      ]
+    },
+    {
+      "mask": 5,
+      "workload": "create-unlink",
+      "cuts": 34,
+      "failures": 3,
+      "signatures": [
+        "unreachable-inode"
+      ]
+    },
+    {
+      "mask": 7,
+      "workload": "create-write-unlink",
+      "cuts": 55,
+      "failures": 6,
+      "signatures": [
+        "bitmap-mismatch",
+        "unreachable-inode"
+      ]
+    },
+    {
+      "mask": 8,
+      "workload": "mkdir",
+      "cuts": 25,
+      "failures": 4,
+      "signatures": [
+        "directory-links",
+        "directory-parent",
+        "unreachable-inode"
+      ]
+    },
+    {
+      "mask": 24,
+      "workload": "mkdir-rmdir",
+      "cuts": 46,
+      "failures": 7,
+      "signatures": [
+        "bitmap-mismatch",
+        "directory-links",
+        "directory-parent",
+        "unreachable-inode"
+      ]
+    }
+  ],
+  "total_cuts": 211,
+  "controls": 14,
+  "minima": [
+    {
+      "variant": "early-clear",
+      "signature": "bitmap-mismatch",
+      "operations": 3,
+      "operation_count": 2,
+      "cut": 15,
+      "detail": "bitmap mismatch at block 1036",
+      "crash_image": "ops-3/early-clear/cut-015.img",
+      "crash_sha256": "bec26988dbb8b1a0d88e4d7b45441580dfab3dd6b0794e22d4ad5d505a5ba858"
+    },
+    {
+      "variant": "early-clear",
+      "signature": "directory-links",
+      "operations": 8,
+      "operation_count": 1,
+      "cut": 11,
+      "detail": "directory 1: wrong link count",
+      "crash_image": "ops-8/early-clear/cut-011.img",
+      "crash_sha256": "57863a766a0f875759e29e86bec89632e3009469f47562a90ee5706679c66e50"
+    },
+    {
+      "variant": "early-clear",
+      "signature": "directory-parent",
+      "operations": 8,
+      "operation_count": 1,
+      "cut": 8,
+      "detail": "directory 25: invalid dot entries",
+      "crash_image": "ops-8/early-clear/cut-008.img",
+      "crash_sha256": "541ac8700e136bca337cfa9c8ea2f0ed818bc00b50872da61c2f7b3052ca90a7"
+    },
+    {
+      "variant": "early-clear",
+      "signature": "unreachable-inode",
+      "operations": 1,
+      "operation_count": 1,
+      "cut": 6,
+      "detail": "unreachable allocated inode",
+      "crash_image": "ops-1/early-clear/cut-006.img",
+      "crash_sha256": "4fc978b2122957704873ab7a95124ec97ac4db3cd9602c2db7f41f1f9e88abea"
+    }
+  ],
+  "scope": "All dependency-valid subsequences within create/write/unlink and mkdir/rmdir; operation-count then completed-write-prefix minima per variant/signature across this finite suite. No arbitrary syscall reduction or physical power-loss claim."
+}

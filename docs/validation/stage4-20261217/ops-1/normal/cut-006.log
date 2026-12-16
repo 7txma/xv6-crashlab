@@ -1,0 +1,12 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ crashcase run 6 0 1
+CL_WRITE 1 3
+CL_WRITE 2 4
+CL_WRITE 3 5
+CL_WRITE 4 2
+CL_WRITE 5 34
+CL_WRITE 6 47
+CL_STOP 6

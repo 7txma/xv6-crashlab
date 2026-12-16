@@ -1,0 +1,235 @@
+{
+  "model": "atomic 1024-byte completed writes, ordered, single CPU",
+  "qemu_cache": "directsync",
+  "base_sha256": "e86c0e747b3fe967a1d8954758a9ecc9cb97f6e9a962f8f935fae230f847c423",
+  "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95",
+  "operations": 8,
+  "cases": [
+    {
+      "variant": "normal",
+      "cut": 1,
+      "block": 3,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "65d8520de9d058af2a7f2ffbfeb03c37cc7b4cf93d6a2cad044123532fd72c69",
+      "crash_image": "normal/cut-001.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 2,
+      "block": 4,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "ffaa617c597eaeba083ae7a6000577bb90f584509e323a1ab450bf0ac0524efb",
+      "crash_image": "normal/cut-002.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 3,
+      "block": 5,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "78b6268db7eecbc1bd47c2783c68342816ac72973d02884c28862f953062b4a7",
+      "crash_image": "normal/cut-003.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 4,
+      "block": 6,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "a1b80e6b3addf62fad13e5fff5eb7005475bf51aa11d04840bd2be80ab016d30",
+      "crash_image": "normal/cut-004.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 5,
+      "block": 7,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "59164545cfed6e897aa6608fc59abc27a9e01972ae25a054b23e7e308d745104",
+      "crash_image": "normal/cut-005.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 6,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "05588e105e3bda1634700983818d3ae0979872f03f3fde22b5fbe0e0adac7fb8",
+      "crash_image": "normal/cut-006.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 7,
+      "block": 34,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "dcfc5efbe087ee6ba33bfebb5a30e4e287f47e28decbcd720fb0108280daa0e5",
+      "crash_image": "normal/cut-007.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 8,
+      "block": 46,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "cb9d9939bccb54bc478cf054b94b408b8bcab5f2f206c8753ca2eeee3fafc624",
+      "crash_image": "normal/cut-008.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 9,
+      "block": 1036,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "b5c76e14d4fd82e6292148281dc09fda051a0045645679fde1de83342ad7de0b",
+      "crash_image": "normal/cut-009.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 10,
+      "block": 47,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "0e9c3571d50acb5718166df691bc7f853b21e9cef052ee957b9627f0e6efc3d2",
+      "crash_image": "normal/cut-010.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 11,
+      "block": 33,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "ef72fdbc8de23dc30a36258b32fb02fd423b8a0452e64b8060c86e898146ba7f",
+      "crash_image": "normal/cut-011.img"
+    },
+    {
+      "variant": "normal",
+      "cut": 12,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "e1e8275a0873dae97846063804fa90d9665bdce6492668a8f63980daf74388a8",
+      "crash_image": "normal/cut-012.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 1,
+      "block": 3,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "65d8520de9d058af2a7f2ffbfeb03c37cc7b4cf93d6a2cad044123532fd72c69",
+      "crash_image": "early-clear/cut-001.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 2,
+      "block": 4,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "ffaa617c597eaeba083ae7a6000577bb90f584509e323a1ab450bf0ac0524efb",
+      "crash_image": "early-clear/cut-002.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 3,
+      "block": 5,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "78b6268db7eecbc1bd47c2783c68342816ac72973d02884c28862f953062b4a7",
+      "crash_image": "early-clear/cut-003.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 4,
+      "block": 6,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "a1b80e6b3addf62fad13e5fff5eb7005475bf51aa11d04840bd2be80ab016d30",
+      "crash_image": "early-clear/cut-004.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 5,
+      "block": 7,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "59164545cfed6e897aa6608fc59abc27a9e01972ae25a054b23e7e308d745104",
+      "crash_image": "early-clear/cut-005.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 6,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "05588e105e3bda1634700983818d3ae0979872f03f3fde22b5fbe0e0adac7fb8",
+      "crash_image": "early-clear/cut-006.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 7,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS absent",
+      "crash_sha256": "7d3f8a40712f27d17898533464567d55d0b07ae93c224d8236b8b4e1bc78eb55",
+      "crash_image": "early-clear/cut-007.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 8,
+      "block": 34,
+      "status": "FAIL",
+      "detail": "directory 25: invalid dot entries",
+      "crash_sha256": "541ac8700e136bca337cfa9c8ea2f0ed818bc00b50872da61c2f7b3052ca90a7",
+      "crash_image": "early-clear/cut-008.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 9,
+      "block": 46,
+      "status": "FAIL",
+      "detail": "directory 25: invalid dot entries",
+      "crash_sha256": "6d3a65131bddf82852862a4a81a2bd33c82ac5fb8945cc8adf54c6139362f5ed",
+      "crash_image": "early-clear/cut-009.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 10,
+      "block": 1036,
+      "status": "FAIL",
+      "detail": "unreachable allocated inode",
+      "crash_sha256": "aac43dc6e513e5a2b000702568e582e12621b57ec2412d0773f5863e613304fc",
+      "crash_image": "early-clear/cut-010.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 11,
+      "block": 47,
+      "status": "FAIL",
+      "detail": "directory 1: wrong link count",
+      "crash_sha256": "57863a766a0f875759e29e86bec89632e3009469f47562a90ee5706679c66e50",
+      "crash_image": "early-clear/cut-011.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 12,
+      "block": 33,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "e1e8275a0873dae97846063804fa90d9665bdce6492668a8f63980daf74388a8",
+      "crash_image": "early-clear/cut-012.img"
+    },
+    {
+      "variant": "early-clear",
+      "cut": 13,
+      "block": 2,
+      "status": "PASS",
+      "detail": "CL_PASS directory",
+      "crash_sha256": "e1e8275a0873dae97846063804fa90d9665bdce6492668a8f63980daf74388a8",
+      "crash_image": "early-clear/cut-013.img"
+    }
+  ],
+  "status": "PASS"
+}

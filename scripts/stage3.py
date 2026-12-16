@@ -16,6 +16,8 @@ def signature(detail):
         (r'^bitmap mismatch at block \d+$', 'bitmap-mismatch'),
         (r'^duplicate block \d+$', 'duplicate-block'),
         (r'^directory \d+: dangling entry$', 'dangling-entry'),
+        (r'^directory \d+: (wrong parent|invalid root parent|invalid dot entries)$', 'directory-parent'),
+        (r'^directory \d+: wrong link count$', 'directory-links'),
         (r'^CL_FAIL', 'workload-content'),
     ]:
         if re.search(pattern, detail):
@@ -63,7 +65,7 @@ def diagnose(source, verify_images=False):
                 # Recheck structural failures; content/boot failures require guest replay.
                 if detail is not None and (row['status'] != 'FAIL' or detail != row['detail']):
                     raise ValueError('recovered image disagrees with recorded result')
-                if detail is None and signature(row['detail']) in ('unreachable-inode', 'bitmap-mismatch', 'duplicate-block', 'dangling-entry'):
+                if detail is None and signature(row['detail']) in ('unreachable-inode', 'bitmap-mismatch', 'duplicate-block', 'dangling-entry', 'directory-parent', 'directory-links'):
                     raise ValueError('recorded structural failure no longer reproduces')
             if row['status'] == 'FAIL':
                 groups.setdefault((variant, signature(row['detail'])), []).append(row)
@@ -75,7 +77,7 @@ def diagnose(source, verify_images=False):
                        crash_image=first['crash_image'], crash_sha256=first['crash_sha256'],
                        writes=traces[variant][:first['cut']],
                        reproduction=dict(command=f"crashcase run {first['cut']} {int(variant == 'early-clear')} {report.get('operations', 3)}",
-                                         recovery_command='crashcase check',
+                                         recovery_command=f"crashcase check any {report.get('operations', 3)}",
                                          base_sha256=report['base_sha256'], kernel_sha256=report['kernel_sha256']))
         if verify_images:
             data = (source / first['crash_image']).read_bytes()

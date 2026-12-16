@@ -126,8 +126,8 @@ def boot(kernel, image, command, log, timeout):
 
 
 def campaign(out, timeout, operations=3):
-    if operations not in (0, 1, 3):
-        raise ValueError('write requires create; valid operation masks: 0, 1, 3')
+    if operations not in (0, 1, 3, 5, 7, 8, 24):
+        raise ValueError('invalid dependency-valid workload mask')
     tree = out / 'build'
     prepare(tree)
     with (out / 'build.log').open('wb') as f:
@@ -149,8 +149,8 @@ def campaign(out, timeout, operations=3):
         writes = re.findall(r'CL_WRITE (\d+) (\d+)', trace)
         if (not writes and operations != 0) or [int(n) for n, _ in writes] != list(range(1, len(writes) + 1)):
             raise RuntimeError('invalid control write sequence')
-        expected = {0: 'absent', 1: 'empty', 3: 'full'}[operations]
-        checked = boot(kernel, control, f'crashcase check {expected}', directory / 'control-recovery.log', timeout)
+        expected = {0: 'absent', 1: 'empty', 3: 'full', 5: 'absent', 7: 'absent', 8: 'directory', 24: 'absent'}[operations]
+        checked = boot(kernel, control, f'crashcase check {expected} {operations}', directory / 'control-recovery.log', timeout)
         if f'CL_PASS {expected}' not in checked:
             raise RuntimeError('uncut control failed')
         check_image(control)
@@ -167,7 +167,7 @@ def campaign(out, timeout, operations=3):
             recovered = directory / f'cut-{cut:03d}-recovered.img'
             shutil.copyfile(crash, recovered)
             try:
-                result = boot(kernel, recovered, 'crashcase check',
+                result = boot(kernel, recovered, f'crashcase check any {operations}',
                               directory / f'cut-{cut:03d}-recovery.log', timeout)
                 status = 'PASS' if 'CL_PASS ' in result else 'FAIL'
                 detail = re.search(r'CL_(?:PASS|FAIL)[^\r\n]*', result).group(0)

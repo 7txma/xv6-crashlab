@@ -1,0 +1,9 @@
+{
+  "model": "atomic 1024-byte completed writes, ordered, single CPU",
+  "qemu_cache": "directsync",
+  "base_sha256": "e86c0e747b3fe967a1d8954758a9ecc9cb97f6e9a962f8f935fae230f847c423",
+  "kernel_sha256": "1025c712ee35f1a22e075d6ad677c03620b127ed43a9ef6d4c9ce1a465d74e95",
+  "operations": 0,
+  "cases": [],
+  "status": "FAIL"
+}

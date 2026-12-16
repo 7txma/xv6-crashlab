@@ -7,6 +7,10 @@
 
 第三阶段已补充故障分类、每类最短写入前缀定位及复现证据输出，已对第二阶段保存的镜像完成哈希及恢复结构复核，见 [docs/stage3.md](docs/stage3.md)。
 
+第四阶段扩展文件删除、创建目录和删除空目录用例，加入目录父子关系及链接数检查，并提供七个合法候选的崩溃回归与反例缩减套件，见 [docs/stage4.md](docs/stage4.md)。在 Linux/WSL 中运行 `python3 scripts/stage4.py`。
+
+2026-12-17 第四阶段本机 WSL2/QEMU 验收通过：211 个崩溃点、14 个控制组，正常版本 100/100 点通过，植入缺陷版本检出 24 个失败点、4 类故障。结果见 [验收汇总](docs/validation/stage4-20261217/suite.json)；不代表发现原生 xv6 新 Bug。
+
 ## 运行
 
 在 Linux/WSL 2 中，从仓库根目录运行：
@@ -32,6 +36,6 @@ python3 scripts/baseline.py
 上游：https://github.com/mit-pdos/xv6-riscv ，分支 riscv。
 课程：https://pdos.csail.mit.edu/6.1810/ 。
 上游已有日志恢复、孤儿文件恢复和 test-xv6.py 崩溃测试，不属于本队贡献。
-本项目后续拟聚焦确定性注入、检查判据、自动诊断与最小反例。
+本项目新增部分聚焦确定性注入、检查判据、自动诊断与最小反例。
 usertests 通过不证明崩溃一致性。
 根目录 LICENSE 适用于新增部分，原始 xv6/LICENSE 需保留。
