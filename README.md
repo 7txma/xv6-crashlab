@@ -13,6 +13,8 @@
 
 ## 运行
 
+第五阶段已加入归档证据复核、Markdown/JSON 实验报告与 GitHub Actions。执行 `python scripts/stage5.py --output results/stage5` 生成报告，见 [第五阶段说明](docs/stage5.md)。本轮为历史归档复核，未重新执行 QEMU。
+
 在 Linux/WSL 2 中，从仓库根目录运行：
 
 ```bash

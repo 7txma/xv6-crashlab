@@ -1,0 +1,42 @@
+name: CrashLab validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      qemu:
+        description: Run full fresh QEMU crash suite
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p 'test_stage*.py' -v
+      - run: python scripts/stage5.py --output results/stage5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-report
+          path: results/stage5
+  qemu:
+    if: github.event_name == 'workflow_dispatch' && inputs.qemu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y build-essential gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-system-misc
+      - run: python3 scripts/stage4.py --archive results/fresh-evidence
+      - run: python3 scripts/stage5.py --source results/fresh-evidence --output results/fresh-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-qemu-evidence
+          path: |
+            results/fresh-evidence
+            results/fresh-report
