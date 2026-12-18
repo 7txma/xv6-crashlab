@@ -13,6 +13,8 @@
 
 ## 运行
 
+第六阶段已加入独立证据包校验、文件增删与篡改回归，并接入 CI。执行 `python scripts/stage6.py --source docs/validation/stage4-20261217 --report docs/validation/stage5-20261218/report.json`，见 [第六阶段说明](docs/stage6.md)。
+
 第五阶段已加入归档证据复核、Markdown/JSON 实验报告与 GitHub Actions。执行 `python scripts/stage5.py --output results/stage5` 生成报告，见 [第五阶段说明](docs/stage5.md)。本轮为历史归档复核，未重新执行 QEMU。
 
 在 Linux/WSL 2 中，从仓库根目录运行：

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "verification": "archived-evidence-integrity",
+  "files": 471,
+  "total_cuts": 211,
+  "controls": 14,
+  "report_sha256": "760e95335ef850254239094850947cf3523a1d60e0f39a044962777c14199576"
+}

@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p 'test_stage*.py' -v
       - run: python scripts/stage5.py --output results/stage5
+      - run: python scripts/stage6.py --source docs/validation/stage4-20261217 --report docs/validation/stage5-20261218/report.json
+      - run: python scripts/stage6.py --source docs/validation/stage4-20261217 --report results/stage5/report.json
       - uses: actions/upload-artifact@v4
         with:
           name: evidence-report
@@ -33,6 +35,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y build-essential gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-system-misc
       - run: python3 scripts/stage4.py --archive results/fresh-evidence
       - run: python3 scripts/stage5.py --source results/fresh-evidence --output results/fresh-report
+      - run: python3 scripts/stage6.py --source results/fresh-evidence --report results/fresh-report/report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
