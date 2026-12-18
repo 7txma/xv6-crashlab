@@ -13,6 +13,8 @@
 
 ## 运行
 
+第七阶段提供可移交 ZIP 证据包，支持打包前校验、解包前安全检查与接收端完整性复核。使用 `python scripts/stage7.py pack` 和 `verify`，完整命令见[第七阶段说明](docs/stage7.md)。CI 会生成可下载的证据包 artifact。
+
 第六阶段已加入独立证据包校验、文件增删与篡改回归，并接入 CI。执行 `python scripts/stage6.py --source docs/validation/stage4-20261217 --report docs/validation/stage5-20261218/report.json`，见 [第六阶段说明](docs/stage6.md)。
 
 第五阶段已加入归档证据复核、Markdown/JSON 实验报告与 GitHub Actions。执行 `python scripts/stage5.py --output results/stage5` 生成报告，见 [第五阶段说明](docs/stage5.md)。本轮为历史归档复核，未重新执行 QEMU。

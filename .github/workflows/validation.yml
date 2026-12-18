@@ -22,10 +22,14 @@ jobs:
       - run: python scripts/stage5.py --output results/stage5
       - run: python scripts/stage6.py --source docs/validation/stage4-20261217 --report docs/validation/stage5-20261218/report.json
       - run: python scripts/stage6.py --source docs/validation/stage4-20261217 --report results/stage5/report.json
+      - run: python scripts/stage7.py pack --source docs/validation/stage4-20261217 --report results/stage5/report.json --output results/stage7/evidence.zip
+      - run: python scripts/stage7.py verify results/stage7/evidence.zip
       - uses: actions/upload-artifact@v4
         with:
           name: evidence-report
-          path: results/stage5
+          path: |
+            results/stage5
+            results/stage7
   qemu:
     if: github.event_name == 'workflow_dispatch' && inputs.qemu
     runs-on: ubuntu-24.04
@@ -36,6 +40,8 @@ jobs:
       - run: python3 scripts/stage4.py --archive results/fresh-evidence
       - run: python3 scripts/stage5.py --source results/fresh-evidence --output results/fresh-report
       - run: python3 scripts/stage6.py --source results/fresh-evidence --report results/fresh-report/report.json
+      - run: python3 scripts/stage7.py pack --source results/fresh-evidence --report results/fresh-report/report.json --output results/fresh-bundle/evidence.zip
+      - run: python3 scripts/stage7.py verify results/fresh-bundle/evidence.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,3 +49,4 @@ jobs:
           path: |
             results/fresh-evidence
             results/fresh-report
+            results/fresh-bundle
