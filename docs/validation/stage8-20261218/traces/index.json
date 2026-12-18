@@ -1,0 +1,1588 @@
+[
+ {
+  "file": "b0-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 8,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 9,
+     "classes": {
+      "ok": 9
+     }
+    },
+    "torn": {
+     "states": 0,
+     "classes": {}
+    },
+    "vcache1": {
+     "states": 105,
+     "classes": {
+      "ok": 66,
+      "structural": 39
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-01.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 16,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 17
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    },
+    "vcache1": {
+     "states": 277,
+     "classes": {
+      "ok": 135,
+      "structural": 121,
+      "atomicity": 21
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-02.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 16,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 17
+     }
+    },
+    "torn": {
+     "states": 6,
+     "classes": {
+      "ok": 6
+     }
+    },
+    "vcache1": {
+     "states": 277,
+     "classes": {
+      "ok": 155,
+      "structural": 122
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-03.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 26,
+   "transactions": 3,
+   "models": {
+    "prefix": {
+     "states": 27,
+     "classes": {
+      "ok": 27
+     }
+    },
+    "torn": {
+     "states": 6,
+     "classes": {
+      "ok": 6
+     }
+    },
+    "vcache1": {
+     "states": 533,
+     "classes": {
+      "ok": 235,
+      "structural": 272,
+      "atomicity": 26
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-04.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 12,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 13,
+     "classes": {
+      "ok": 13
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    },
+    "vcache1": {
+     "states": 298,
+     "classes": {
+      "ok": 104,
+      "structural": 194
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-05.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 22,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 23,
+     "classes": {
+      "ok": 23
+     }
+    },
+    "torn": {
+     "states": 10,
+     "classes": {
+      "ok": 10
+     }
+    },
+    "vcache1": {
+     "states": 562,
+     "classes": {
+      "ok": 188,
+      "structural": 374
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-06.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 68,
+   "transactions": 6,
+   "models": {
+    "prefix": {
+     "states": 69,
+     "classes": {
+      "ok": 69
+     }
+    },
+    "torn": {
+     "states": 62,
+     "classes": {
+      "ok": 62
+     }
+    },
+    "vcache1": {
+     "states": 1925,
+     "classes": {
+      "ok": 626,
+      "structural": 708,
+      "atomicity": 575,
+      "physical-only": 16
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-07.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 48,
+   "transactions": 5,
+   "models": {
+    "prefix": {
+     "states": 49,
+     "classes": {
+      "ok": 49
+     }
+    },
+    "torn": {
+     "states": 40,
+     "classes": {
+      "ok": 40
+     }
+    },
+    "vcache1": {
+     "states": 1182,
+     "classes": {
+      "ok": 428,
+      "structural": 413,
+      "atomicity": 325,
+      "physical-only": 16
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-08.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 34,
+   "transactions": 4,
+   "models": {
+    "prefix": {
+     "states": 35,
+     "classes": {
+      "ok": 35
+     }
+    },
+    "torn": {
+     "states": 16,
+     "classes": {
+      "ok": 16
+     }
+    },
+    "vcache1": {
+     "states": 705,
+     "classes": {
+      "ok": 354,
+      "structural": 289,
+      "atomicity": 62
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-09.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 48,
+   "transactions": 5,
+   "models": {
+    "prefix": {
+     "states": 49,
+     "classes": {
+      "ok": 49
+     }
+    },
+    "torn": {
+     "states": 30,
+     "classes": {
+      "ok": 30
+     }
+    },
+    "vcache1": {
+     "states": 1191,
+     "classes": {
+      "ok": 404,
+      "structural": 652,
+      "physical-only": 20,
+      "atomicity": 115
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-10.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 146,
+   "transactions": 13,
+   "models": {
+    "prefix": {
+     "states": 147,
+     "classes": {
+      "ok": 147
+     }
+    },
+    "torn": {
+     "states": 134,
+     "classes": {
+      "ok": 134
+     }
+    },
+    "vcache1": {
+     "states": 4184,
+     "classes": {
+      "ok": 1373,
+      "structural": 1611,
+      "atomicity": 1166,
+      "physical-only": 34
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-11.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 62,
+   "transactions": 7,
+   "models": {
+    "prefix": {
+     "states": 63,
+     "classes": {
+      "ok": 63
+     }
+    },
+    "torn": {
+     "states": 44,
+     "classes": {
+      "ok": 44
+     }
+    },
+    "vcache1": {
+     "states": 1467,
+     "classes": {
+      "ok": 544,
+      "structural": 709,
+      "atomicity": 195,
+      "physical-only": 19
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r0-12.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache1"
+  ],
+  "expected": {
+   "events": 84,
+   "transactions": 8,
+   "models": {
+    "prefix": {
+     "states": 85,
+     "classes": {
+      "ok": 85
+     }
+    },
+    "torn": {
+     "states": 66,
+     "classes": {
+      "ok": 66
+     }
+    },
+    "vcache1": {
+     "states": 2310,
+     "classes": {
+      "ok": 745,
+      "structural": 1060,
+      "physical-only": 29,
+      "atomicity": 476
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r1-00.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 11,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 9,
+     "classes": {
+      "ok": 9
+     }
+    },
+    "torn": {
+     "states": 0,
+     "classes": {}
+    },
+    "vcache2": {
+     "states": 22,
+     "classes": {
+      "ok": 22
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r1-01.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 22,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 17
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    },
+    "vcache2": {
+     "states": 53,
+     "classes": {
+      "ok": 45,
+      "structural": 8
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-02.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 22,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 17
+     }
+    },
+    "torn": {
+     "states": 6,
+     "classes": {
+      "ok": 6
+     }
+    },
+    "vcache2": {
+     "states": 53,
+     "classes": {
+      "ok": 45,
+      "structural": 8
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-03.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 35,
+   "transactions": 3,
+   "models": {
+    "prefix": {
+     "states": 27,
+     "classes": {
+      "ok": 27
+     }
+    },
+    "torn": {
+     "states": 6,
+     "classes": {
+      "ok": 6
+     }
+    },
+    "vcache2": {
+     "states": 109,
+     "classes": {
+      "ok": 88,
+      "structural": 20,
+      "atomicity": 1
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-04.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 15,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 13,
+     "classes": {
+      "ok": 13
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    },
+    "vcache2": {
+     "states": 72,
+     "classes": {
+      "ok": 72
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r1-05.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 28,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 23,
+     "classes": {
+      "ok": 23
+     }
+    },
+    "torn": {
+     "states": 10,
+     "classes": {
+      "ok": 10
+     }
+    },
+    "vcache2": {
+     "states": 128,
+     "classes": {
+      "ok": 115,
+      "structural": 13
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-06.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 86,
+   "transactions": 6,
+   "models": {
+    "prefix": {
+     "states": 69,
+     "classes": {
+      "ok": 69
+     }
+    },
+    "torn": {
+     "states": 62,
+     "classes": {
+      "ok": 62
+     }
+    },
+    "vcache2": {
+     "states": 482,
+     "classes": {
+      "ok": 387,
+      "structural": 71,
+      "atomicity": 24
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-07.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 63,
+   "transactions": 5,
+   "models": {
+    "prefix": {
+     "states": 49,
+     "classes": {
+      "ok": 49
+     }
+    },
+    "torn": {
+     "states": 40,
+     "classes": {
+      "ok": 40
+     }
+    },
+    "vcache2": {
+     "states": 277,
+     "classes": {
+      "ok": 222,
+      "structural": 51,
+      "atomicity": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-08.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 46,
+   "transactions": 4,
+   "models": {
+    "prefix": {
+     "states": 35,
+     "classes": {
+      "ok": 35
+     }
+    },
+    "torn": {
+     "states": 16,
+     "classes": {
+      "ok": 16
+     }
+    },
+    "vcache2": {
+     "states": 140,
+     "classes": {
+      "ok": 114,
+      "structural": 26
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-09.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 63,
+   "transactions": 5,
+   "models": {
+    "prefix": {
+     "states": 49,
+     "classes": {
+      "ok": 49
+     }
+    },
+    "torn": {
+     "states": 30,
+     "classes": {
+      "ok": 30
+     }
+    },
+    "vcache2": {
+     "states": 266,
+     "classes": {
+      "ok": 222,
+      "structural": 42,
+      "atomicity": 2
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-10.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 185,
+   "transactions": 13,
+   "models": {
+    "prefix": {
+     "states": 147,
+     "classes": {
+      "ok": 147
+     }
+    },
+    "torn": {
+     "states": 134,
+     "classes": {
+      "ok": 134
+     }
+    },
+    "vcache2": {
+     "states": 1029,
+     "classes": {
+      "ok": 818,
+      "structural": 159,
+      "atomicity": 52
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-11.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 83,
+   "transactions": 7,
+   "models": {
+    "prefix": {
+     "states": 63,
+     "classes": {
+      "ok": 63
+     }
+    },
+    "torn": {
+     "states": 44,
+     "classes": {
+      "ok": 44
+     }
+    },
+    "vcache2": {
+     "states": 323,
+     "classes": {
+      "ok": 256,
+      "structural": 62,
+      "atomicity": 5
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r1-12.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 108,
+   "transactions": 8,
+   "models": {
+    "prefix": {
+     "states": 85,
+     "classes": {
+      "ok": 85
+     }
+    },
+    "torn": {
+     "states": 66,
+     "classes": {
+      "ok": 66
+     }
+    },
+    "vcache2": {
+     "states": 555,
+     "classes": {
+      "ok": 453,
+      "structural": 89,
+      "atomicity": 13
+     }
+    }
+   },
+   "sanitizer": [
+    "B4"
+   ]
+  }
+ },
+ {
+  "file": "b0-r2-00.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 12,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 9,
+     "classes": {
+      "ok": 9
+     }
+    },
+    "torn": {
+     "states": 0,
+     "classes": {}
+    },
+    "vcache2": {
+     "states": 22,
+     "classes": {
+      "ok": 22
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-01.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 24,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 17
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    },
+    "vcache2": {
+     "states": 44,
+     "classes": {
+      "ok": 44
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-02.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 24,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 17
+     }
+    },
+    "torn": {
+     "states": 6,
+     "classes": {
+      "ok": 6
+     }
+    },
+    "vcache2": {
+     "states": 44,
+     "classes": {
+      "ok": 44
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-03.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 38,
+   "transactions": 3,
+   "models": {
+    "prefix": {
+     "states": 27,
+     "classes": {
+      "ok": 27
+     }
+    },
+    "torn": {
+     "states": 6,
+     "classes": {
+      "ok": 6
+     }
+    },
+    "vcache2": {
+     "states": 86,
+     "classes": {
+      "ok": 86
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-04.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 16,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 13,
+     "classes": {
+      "ok": 13
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    },
+    "vcache2": {
+     "states": 72,
+     "classes": {
+      "ok": 72
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-05.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 30,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 23,
+     "classes": {
+      "ok": 23
+     }
+    },
+    "torn": {
+     "states": 10,
+     "classes": {
+      "ok": 10
+     }
+    },
+    "vcache2": {
+     "states": 114,
+     "classes": {
+      "ok": 114
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-06.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 92,
+   "transactions": 6,
+   "models": {
+    "prefix": {
+     "states": 69,
+     "classes": {
+      "ok": 69
+     }
+    },
+    "torn": {
+     "states": 62,
+     "classes": {
+      "ok": 62
+     }
+    },
+    "vcache2": {
+     "states": 382,
+     "classes": {
+      "ok": 382
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-07.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 68,
+   "transactions": 5,
+   "models": {
+    "prefix": {
+     "states": 49,
+     "classes": {
+      "ok": 49
+     }
+    },
+    "torn": {
+     "states": 40,
+     "classes": {
+      "ok": 40
+     }
+    },
+    "vcache2": {
+     "states": 218,
+     "classes": {
+      "ok": 218
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-08.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 50,
+   "transactions": 4,
+   "models": {
+    "prefix": {
+     "states": 35,
+     "classes": {
+      "ok": 35
+     }
+    },
+    "torn": {
+     "states": 16,
+     "classes": {
+      "ok": 16
+     }
+    },
+    "vcache2": {
+     "states": 108,
+     "classes": {
+      "ok": 108
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-09.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 68,
+   "transactions": 5,
+   "models": {
+    "prefix": {
+     "states": 49,
+     "classes": {
+      "ok": 49
+     }
+    },
+    "torn": {
+     "states": 30,
+     "classes": {
+      "ok": 30
+     }
+    },
+    "vcache2": {
+     "states": 218,
+     "classes": {
+      "ok": 218
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-10.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 198,
+   "transactions": 13,
+   "models": {
+    "prefix": {
+     "states": 147,
+     "classes": {
+      "ok": 147
+     }
+    },
+    "torn": {
+     "states": 134,
+     "classes": {
+      "ok": 134
+     }
+    },
+    "vcache2": {
+     "states": 806,
+     "classes": {
+      "ok": 806
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-11.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 90,
+   "transactions": 7,
+   "models": {
+    "prefix": {
+     "states": 63,
+     "classes": {
+      "ok": 63
+     }
+    },
+    "torn": {
+     "states": 44,
+     "classes": {
+      "ok": 44
+     }
+    },
+    "vcache2": {
+     "states": 250,
+     "classes": {
+      "ok": 250
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b0-r2-12.json.gz",
+  "models": [
+   "prefix",
+   "torn",
+   "vcache2"
+  ],
+  "expected": {
+   "events": 116,
+   "transactions": 8,
+   "models": {
+    "prefix": {
+     "states": 85,
+     "classes": {
+      "ok": 85
+     }
+    },
+    "torn": {
+     "states": 66,
+     "classes": {
+      "ok": 66
+     }
+    },
+    "vcache2": {
+     "states": 446,
+     "classes": {
+      "ok": 446
+     }
+    }
+   },
+   "sanitizer": []
+  }
+ },
+ {
+  "file": "b1-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 13,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 14,
+     "classes": {
+      "ok": 10,
+      "structural": 4
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W1",
+    "W4"
+   ]
+  }
+ },
+ {
+  "file": "b2-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 12,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 13,
+     "classes": {
+      "ok": 9,
+      "structural": 4
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W1",
+    "W4"
+   ]
+  }
+ },
+ {
+  "file": "b3-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 12,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 13,
+     "classes": {
+      "ok": 8,
+      "structural": 5
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W3"
+   ]
+  }
+ },
+ {
+  "file": "b4-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 11,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 12,
+     "classes": {
+      "ok": 7,
+      "structural": 5
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "structural": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W1"
+   ]
+  }
+ },
+ {
+  "file": "b5-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 15,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 16,
+     "classes": {
+      "ok": 7,
+      "structural": 9
+     }
+    },
+    "torn": {
+     "states": 2,
+     "classes": {
+      "structural": 2
+     }
+    }
+   },
+   "sanitizer": [
+    "W1"
+   ]
+  }
+ },
+ {
+  "file": "b6-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 12,
+   "transactions": 1,
+   "models": {
+    "prefix": {
+     "states": 13,
+     "classes": {
+      "ok": 8,
+      "structural": 5
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "structural": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W2",
+    "W5"
+   ]
+  }
+ },
+ {
+  "file": "b7-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 16,
+   "transactions": 2,
+   "models": {
+    "prefix": {
+     "states": 17,
+     "classes": {
+      "ok": 15,
+      "structural": 2
+     }
+    },
+    "torn": {
+     "states": 4,
+     "classes": {
+      "ok": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W5",
+    "W6"
+   ]
+  }
+ },
+ {
+  "file": "b9-r0-00.json.gz",
+  "models": [
+   "prefix",
+   "torn"
+  ],
+  "expected": {
+   "events": 29,
+   "transactions": 3,
+   "models": {
+    "prefix": {
+     "states": 30,
+     "classes": {
+      "ok": 27,
+      "structural": 3
+     }
+    },
+    "torn": {
+     "states": 8,
+     "classes": {
+      "ok": 4,
+      "structural": 4
+     }
+    }
+   },
+   "sanitizer": [
+    "W1"
+   ]
+  }
+ }
+]

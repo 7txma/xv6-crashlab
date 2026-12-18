@@ -1,0 +1,946 @@
+{
+  "stage": 8,
+  "date": "2026-12-18",
+  "upstream_commit": "fa2ddcb7ca87a77af579380a6eafd5aff163b44f",
+  "tools": {
+    "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "kernel_sha256": "1e6668bcfac2d17507b8eb5d42726dca92c83a19654fa68b0b752da63173f538",
+  "base_sha256": "0de734805c80c623fc9fda7a5b4fa7f4a2ca9dcc11c1d32dfaaba2236fefaaf4",
+  "workers": 4,
+  "native": {
+    "suite": {
+      "seeds": 13,
+      "exhaustive-1": 3,
+      "exhaustive-2": 23,
+      "exhaustive-3": 224,
+      "exhaustive-4": 2631,
+      "random": 300
+    },
+    "distinct_workloads": 3112,
+    "summary": {
+      "workloads": 3112,
+      "infrastructure_errors": 0,
+      "writes": 170676,
+      "transactions": 17240,
+      "control_errors": 0,
+      "record_seconds": 1874.71,
+      "explore_seconds": 791.14,
+      "models": {
+        "prefix": {
+          "states": 173788,
+          "classes": {
+            "ok": 173788
+          },
+          "failing_workloads": 0
+        },
+        "torn": {
+          "states": 123864,
+          "classes": {
+            "ok": 123864
+          },
+          "failing_workloads": 0
+        },
+        "vcache1": {
+          "states": 4358956,
+          "classes": {
+            "ok": 1619397,
+            "structural": 1799083,
+            "atomicity": 900428,
+            "physical-only": 40046,
+            "durability": 2
+          },
+          "failing_workloads": 3112,
+          "smallest_failing": {
+            "script": "c:a",
+            "verdict": "structural",
+            "p": 4,
+            "lost": [],
+            "recovery_lost": [
+              34
+            ],
+            "detail": "directory 1: dangling entry",
+            "txn": 1,
+            "op": 0,
+            "last_write": {
+              "block": 2,
+              "role": "log-header"
+            }
+          }
+        }
+      }
+    }
+  },
+  "barrier": {
+    "1": {
+      "summary": {
+        "workloads": 359,
+        "infrastructure_errors": 0,
+        "writes": 16882,
+        "transactions": 1716,
+        "control_errors": 0,
+        "record_seconds": 198.67,
+        "explore_seconds": 23.83,
+        "models": {
+          "prefix": {
+            "states": 17241,
+            "classes": {
+              "ok": 17241
+            },
+            "failing_workloads": 0
+          },
+          "torn": {
+            "states": 11786,
+            "classes": {
+              "ok": 11786
+            },
+            "failing_workloads": 0
+          },
+          "vcache2": {
+            "states": 98339,
+            "classes": {
+              "ok": 79900,
+              "structural": 15502,
+              "atomicity": 2937
+            },
+            "failing_workloads": 356,
+            "smallest_failing": {
+              "script": "c:a,a:a:600:2",
+              "verdict": "structural",
+              "p": 12,
+              "lost": [
+                11
+              ],
+              "detail": "inode 16: invalid type",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 3,
+                "role": "log-data"
+              }
+            }
+          }
+        }
+      },
+      "sanitizer_rules": [
+        "B4"
+      ]
+    },
+    "2": {
+      "summary": {
+        "workloads": 359,
+        "infrastructure_errors": 0,
+        "writes": 16882,
+        "transactions": 1716,
+        "control_errors": 0,
+        "record_seconds": 186.0,
+        "explore_seconds": 8.7,
+        "models": {
+          "prefix": {
+            "states": 17241,
+            "classes": {
+              "ok": 17241
+            },
+            "failing_workloads": 0
+          },
+          "torn": {
+            "states": 11786,
+            "classes": {
+              "ok": 11786
+            },
+            "failing_workloads": 0
+          },
+          "vcache2": {
+            "states": 78284,
+            "classes": {
+              "ok": 78284
+            },
+            "failing_workloads": 0
+          }
+        }
+      },
+      "sanitizer_rules": []
+    }
+  },
+  "mutants": [
+    {
+      "id": 1,
+      "name": "early-clear",
+      "description": "commit(): header erased before blocks are installed",
+      "workloads": 259,
+      "detected_workloads": 259,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 259,
+      "sanitizer_primary_rules": {
+        "W4": 259
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 10801,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 140.26,
+        "explore_seconds": 10.3,
+        "models": {
+          "prefix": {
+            "states": 11060,
+            "classes": {
+              "ok": 8518,
+              "structural": 2446,
+              "physical-only": 44,
+              "atomicity": 52
+            },
+            "failing_workloads": 259,
+            "smallest_failing": {
+              "script": "c:a",
+              "verdict": "structural",
+              "p": 6,
+              "detail": "unreachable allocated inode",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 34,
+                "role": "inode"
+              }
+            }
+          },
+          "torn": {
+            "states": 6488,
+            "classes": {
+              "ok": 4294,
+              "structural": 2030,
+              "atomicity": 136,
+              "physical-only": 28
+            },
+            "failing_workloads": 153,
+            "smallest_failing": {
+              "script": "c:a,a:a:600:2",
+              "verdict": "structural",
+              "p": 16,
+              "torn": "first-sector",
+              "detail": "bitmap mismatch at block 1001 (leaked)",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 1001,
+                "role": "data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "c:a",
+        "finding": {
+          "rule": "W4",
+          "event": 5,
+          "block": 2,
+          "role": "log-header",
+          "op": 0,
+          "txn": 1,
+          "note": "blocks [34, 47, 33] not installed yet",
+          "hint": "commit() erases the header before install_trans()"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d",
+        "operations": 1,
+        "candidates_tried": 11,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 2,
+      "name": "install-before-commit",
+      "description": "commit(): home blocks written before the commit record",
+      "workloads": 259,
+      "detected_workloads": 259,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 259,
+      "sanitizer_primary_rules": {
+        "W1": 259
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 9802,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 138.3,
+        "explore_seconds": 10.06,
+        "models": {
+          "prefix": {
+            "states": 10061,
+            "classes": {
+              "ok": 7519,
+              "structural": 2446,
+              "physical-only": 44,
+              "atomicity": 52
+            },
+            "failing_workloads": 259,
+            "smallest_failing": {
+              "script": "c:a",
+              "verdict": "structural",
+              "p": 4,
+              "detail": "unreachable allocated inode",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 34,
+                "role": "inode"
+              }
+            }
+          },
+          "torn": {
+            "states": 6488,
+            "classes": {
+              "ok": 4294,
+              "structural": 2030,
+              "atomicity": 136,
+              "physical-only": 28
+            },
+            "failing_workloads": 153,
+            "smallest_failing": {
+              "script": "c:a,a:a:600:2",
+              "verdict": "structural",
+              "p": 13,
+              "torn": "first-sector",
+              "detail": "bitmap mismatch at block 1001 (leaked)",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 1001,
+                "role": "data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "c:a",
+        "finding": {
+          "rule": "W1",
+          "event": 4,
+          "block": 34,
+          "role": "inode",
+          "op": 0,
+          "txn": 1,
+          "note": "write is not protected by a commit record",
+          "hint": "iupdate()/ialloc() call bwrite() instead of log_write(), or commit() installs before write_head()"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d",
+        "operations": 1,
+        "candidates_tried": 11,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 3,
+      "name": "short-header",
+      "description": "commit(): commit record lists n-1 blocks",
+      "workloads": 259,
+      "detected_workloads": 253,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 259,
+      "sanitizer_primary_rules": {
+        "W3": 259
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 9802,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 159.51,
+        "explore_seconds": 5.93,
+        "models": {
+          "prefix": {
+            "states": 10061,
+            "classes": {
+              "ok": 7248,
+              "structural": 2765,
+              "physical-only": 40,
+              "atomicity": 8
+            },
+            "failing_workloads": 253,
+            "smallest_failing": {
+              "script": "m:d",
+              "verdict": "structural",
+              "p": 6,
+              "detail": "directory 1: wrong link count",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 2,
+                "role": "log-header"
+              }
+            }
+          },
+          "torn": {
+            "states": 6488,
+            "classes": {
+              "ok": 4398,
+              "structural": 2054,
+              "physical-only": 24,
+              "atomicity": 12
+            },
+            "failing_workloads": 153,
+            "smallest_failing": {
+              "script": "c:a,a:a:600:2",
+              "verdict": "structural",
+              "p": 14,
+              "torn": "first-sector",
+              "detail": "bitmap mismatch at block 1001 (leaked)",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 1001,
+                "role": "data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "c:a",
+        "finding": {
+          "rule": "W3",
+          "event": 7,
+          "block": 33,
+          "role": "inode",
+          "op": 0,
+          "txn": 1,
+          "note": "not covered by the commit record",
+          "hint": "write_head() stores a wrong block count/list"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d",
+        "operations": 1,
+        "candidates_tried": 11,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 4,
+      "name": "unlogged-balloc",
+      "description": "balloc(): bitmap update bypasses the log",
+      "workloads": 259,
+      "detected_workloads": 239,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 239,
+      "sanitizer_primary_rules": {
+        "W1": 239
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 9919,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 156.35,
+        "explore_seconds": 6.52,
+        "models": {
+          "prefix": {
+            "states": 10178,
+            "classes": {
+              "ok": 6942,
+              "structural": 3236
+            },
+            "failing_workloads": 239,
+            "smallest_failing": {
+              "script": "m:d",
+              "verdict": "structural",
+              "p": 1,
+              "detail": "bitmap mismatch at block 1001 (leaked)",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 46,
+                "role": "bitmap"
+              }
+            }
+          },
+          "torn": {
+            "states": 6134,
+            "classes": {
+              "structural": 3256,
+              "ok": 2878
+            },
+            "failing_workloads": 239,
+            "smallest_failing": {
+              "script": "m:d",
+              "verdict": "structural",
+              "p": 4,
+              "torn": "first-sector",
+              "detail": "bitmap mismatch at block 1001 (leaked)",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 5,
+                "role": "log-data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "m:d",
+        "finding": {
+          "rule": "W1",
+          "event": 1,
+          "block": 46,
+          "role": "bitmap",
+          "op": 0,
+          "txn": 1,
+          "note": "write is not protected by a commit record",
+          "hint": "balloc()/bfree() call bwrite() instead of log_write()"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d",
+        "operations": 1,
+        "candidates_tried": 11,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 5,
+      "name": "unlogged-iupdate",
+      "description": "iupdate(): inode update bypasses the log",
+      "workloads": 259,
+      "detected_workloads": 259,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 259,
+      "sanitizer_primary_rules": {
+        "W1": 259
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 9645,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 150.19,
+        "explore_seconds": 6.66,
+        "models": {
+          "prefix": {
+            "states": 9904,
+            "classes": {
+              "ok": 5280,
+              "structural": 4612,
+              "atomicity": 12
+            },
+            "failing_workloads": 259,
+            "smallest_failing": {
+              "script": "c:a",
+              "verdict": "structural",
+              "p": 1,
+              "detail": "unreachable allocated inode",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 34,
+                "role": "inode"
+              }
+            }
+          },
+          "torn": {
+            "states": 5488,
+            "classes": {
+              "structural": 3158,
+              "ok": 2314,
+              "atomicity": 16
+            },
+            "failing_workloads": 255,
+            "smallest_failing": {
+              "script": "m:d",
+              "verdict": "structural",
+              "p": 8,
+              "torn": "first-sector",
+              "detail": "directory 25: invalid dot entries",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 5,
+                "role": "log-data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "c:a",
+        "finding": {
+          "rule": "W1",
+          "event": 1,
+          "block": 34,
+          "role": "inode",
+          "op": 0,
+          "txn": 1,
+          "note": "write is not protected by a commit record",
+          "hint": "iupdate()/ialloc() call bwrite() instead of log_write(), or commit() installs before write_head()"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d",
+        "operations": 1,
+        "candidates_tried": 11,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 6,
+      "name": "head-before-log",
+      "description": "commit(): commit record written before log data",
+      "workloads": 259,
+      "detected_workloads": 259,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 259,
+      "sanitizer_primary_rules": {
+        "W2": 259
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 9802,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 146.99,
+        "explore_seconds": 11.39,
+        "models": {
+          "prefix": {
+            "states": 10061,
+            "classes": {
+              "ok": 6710,
+              "structural": 3141,
+              "physical-only": 176,
+              "atomicity": 34
+            },
+            "failing_workloads": 259,
+            "smallest_failing": {
+              "script": "c:a",
+              "verdict": "structural",
+              "p": 2,
+              "detail": "unreachable allocated inode",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 3,
+                "role": "log-data"
+              }
+            }
+          },
+          "torn": {
+            "states": 6488,
+            "classes": {
+              "structural": 4218,
+              "ok": 2194,
+              "atomicity": 66,
+              "physical-only": 10
+            },
+            "failing_workloads": 253,
+            "smallest_failing": {
+              "script": "m:d",
+              "verdict": "structural",
+              "p": 4,
+              "torn": "first-sector",
+              "detail": "missing root",
+              "txn": 1,
+              "op": 0,
+              "last_write": {
+                "block": 5,
+                "role": "log-data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "c:a",
+        "finding": {
+          "rule": "W2",
+          "event": 1,
+          "block": 2,
+          "role": "log-header",
+          "op": 0,
+          "txn": 1,
+          "note": "slot 0 not written before commit",
+          "hint": "commit() calls write_head() before write_log() finished"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d",
+        "operations": 1,
+        "candidates_tried": 11,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 7,
+      "name": "skip-clear",
+      "description": "commit(): header never erased after install",
+      "workloads": 259,
+      "detected_workloads": 256,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 259,
+      "sanitizer_primary_rules": {
+        "W6": 259
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 8803,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 142.69,
+        "explore_seconds": 11.01,
+        "models": {
+          "prefix": {
+            "states": 9062,
+            "classes": {
+              "ok": 6159,
+              "structural": 2706,
+              "atomicity": 197
+            },
+            "failing_workloads": 256,
+            "smallest_failing": {
+              "script": "c:a,a:a:600:2",
+              "verdict": "structural",
+              "p": 8,
+              "detail": "inode 16: invalid type",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 3,
+                "role": "log-data"
+              }
+            }
+          },
+          "torn": {
+            "states": 6488,
+            "classes": {
+              "structural": 3887,
+              "ok": 2394,
+              "physical-only": 80,
+              "atomicity": 127
+            },
+            "failing_workloads": 248,
+            "smallest_failing": {
+              "script": "c:a,a:a:600:2",
+              "verdict": "structural",
+              "p": 8,
+              "torn": "first-sector",
+              "detail": "inode 16: invalid type",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 3,
+                "role": "log-data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "c:a",
+        "finding": {
+          "rule": "W6",
+          "event": 7,
+          "block": 2,
+          "role": "log-header",
+          "op": 0,
+          "txn": 1,
+          "note": "transaction ended with a commit record on disk",
+          "hint": "commit() does not erase the header after install_trans()"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d,c:d/a",
+        "operations": 2,
+        "candidates_tried": 14,
+        "target": "structural"
+      }
+    },
+    {
+      "id": 8,
+      "name": "unlogged-bzero",
+      "description": "bzero(): zeroing a fresh block bypasses the log",
+      "workloads": 259,
+      "detected_workloads": 0,
+      "benign_only_workloads": 3,
+      "sanitizer_workloads": 239,
+      "sanitizer_primary_rules": {
+        "W1": 239
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 11021,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 155.26,
+        "explore_seconds": 5.41,
+        "models": {
+          "prefix": {
+            "states": 11280,
+            "classes": {
+              "ok": 11226,
+              "physical-only": 54
+            },
+            "failing_workloads": 0
+          },
+          "torn": {
+            "states": 6522,
+            "classes": {
+              "ok": 6444,
+              "physical-only": 78
+            },
+            "failing_workloads": 0
+          }
+        }
+      },
+      "verdict": "equivalent",
+      "sanitizer_example": {
+        "script": "m:d",
+        "finding": {
+          "rule": "W1",
+          "event": 1,
+          "block": 1001,
+          "role": "data",
+          "op": 0,
+          "txn": 1,
+          "note": "write is not protected by a commit record",
+          "hint": "bzero()/writei() call bwrite() instead of log_write(), or commit() installs before write_head()"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "unlogged-bfree",
+      "description": "bfree(): bitmap update bypasses the log",
+      "workloads": 259,
+      "detected_workloads": 35,
+      "benign_only_workloads": 0,
+      "sanitizer_workloads": 35,
+      "sanitizer_primary_rules": {
+        "W1": 35
+      },
+      "summary": {
+        "workloads": 259,
+        "infrastructure_errors": 0,
+        "writes": 9870,
+        "transactions": 999,
+        "control_errors": 0,
+        "record_seconds": 130.87,
+        "explore_seconds": 4.8,
+        "models": {
+          "prefix": {
+            "states": 10129,
+            "classes": {
+              "ok": 9908,
+              "structural": 221
+            },
+            "failing_workloads": 35,
+            "smallest_failing": {
+              "script": "m:d,u:d",
+              "verdict": "structural",
+              "p": 13,
+              "detail": "bitmap mismatch at block 1001 (in use but marked free)",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 46,
+                "role": "bitmap"
+              }
+            }
+          },
+          "torn": {
+            "states": 6470,
+            "classes": {
+              "ok": 6346,
+              "structural": 124
+            },
+            "failing_workloads": 35,
+            "smallest_failing": {
+              "script": "m:d,u:d",
+              "verdict": "structural",
+              "p": 14,
+              "torn": "first-sector",
+              "detail": "bitmap mismatch at block 1001 (in use but marked free)",
+              "txn": 2,
+              "op": 1,
+              "last_write": {
+                "block": 3,
+                "role": "log-data"
+              }
+            }
+          }
+        }
+      },
+      "verdict": "killed",
+      "sanitizer_example": {
+        "script": "m:d,u:d",
+        "finding": {
+          "rule": "W1",
+          "event": 13,
+          "block": 46,
+          "role": "bitmap",
+          "op": 1,
+          "txn": 2,
+          "note": "write is not protected by a commit record",
+          "hint": "balloc()/bfree() call bwrite() instead of log_write()"
+        }
+      },
+      "minimised": {
+        "original": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+        "minimal": "m:d,m:d/e,u:d/e",
+        "operations": 3,
+        "candidates_tried": 13,
+        "target": "structural"
+      }
+    }
+  ],
+  "mutation_score": {
+    "killed": 8,
+    "equivalent": 1,
+    "total": 9
+  },
+  "fidelity": {
+    "scripts": 13,
+    "states": 603,
+    "agree": 603,
+    "disagreements": [],
+    "kernel_seconds": 178.97,
+    "kernel_seconds_per_state": 0.2968
+  },
+  "performance": {
+    "native_states": 4656608,
+    "native_explore_cpu_seconds": 791.14,
+    "native_record_cpu_seconds": 1874.71,
+    "model_seconds_per_state": 0.0001699,
+    "kernel_seconds_per_state": 0.2968,
+    "speedup": 1746.9,
+    "wall_seconds": 1237.3
+  },
+  "infrastructure_errors": [],
+  "status": "PASS"
+}

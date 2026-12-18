@@ -24,6 +24,7 @@ jobs:
       - run: python scripts/stage6.py --source docs/validation/stage4-20261217 --report results/stage5/report.json
       - run: python scripts/stage7.py pack --source docs/validation/stage4-20261217 --report results/stage5/report.json --output results/stage7/evidence.zip
       - run: python scripts/stage7.py verify results/stage7/evidence.zip
+      - run: python scripts/stage8.py replay docs/validation/stage8-20261218
       - uses: actions/upload-artifact@v4
         with:
           name: evidence-report
@@ -42,6 +43,8 @@ jobs:
       - run: python3 scripts/stage6.py --source results/fresh-evidence --report results/fresh-report/report.json
       - run: python3 scripts/stage7.py pack --source results/fresh-evidence --report results/fresh-report/report.json --output results/fresh-bundle/evidence.zip
       - run: python3 scripts/stage7.py verify results/fresh-bundle/evidence.zip
+      - run: python3 scripts/stage8.py run --depth 2 --random 20 --archive results/fresh-stage8
+      - run: python3 scripts/stage8.py render results/fresh-stage8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -50,3 +53,4 @@ jobs:
             results/fresh-evidence
             results/fresh-report
             results/fresh-bundle
+            results/fresh-stage8
