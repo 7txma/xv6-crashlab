@@ -4,3 +4,9 @@
 *.c text eol=lf
 *.h text eol=lf
 Makefile text eol=lf
+
+# Evidence checksums depend on the exact bytes on disk.
+docs/validation/**/*.log text eol=lf
+docs/validation/**/*.json text eol=lf
+docs/validation/**/*.md text eol=lf
+*.gz binary

@@ -1,0 +1,21 @@
+{
+  "command": "usertests",
+  "cpus": 1,
+  "rows": [
+    {
+      "barrier": 0,
+      "passed": true,
+      "error": null,
+      "seconds": 165.1,
+      "kernel_sha256": "aaef40ce8935815fe15fd63d1702229ce811d3754569a6d04c7fb7a86b478df2"
+    },
+    {
+      "barrier": 2,
+      "passed": true,
+      "error": null,
+      "seconds": 173.7,
+      "kernel_sha256": "b78be401166e68bfe6489905cbb32c71297e02ab41c19f54c7a9dafcc3a7d2e3"
+    }
+  ],
+  "note": "probe kernel with tracing compiled out; barrier level is the compile-time default, so boot-time recovery uses it too"
+}
