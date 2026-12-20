@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>设备重插与迟到的完成通知 · CrashLab 09</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#142e31;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:25px 0 40px}
+header,nav,.bar,.row,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #b6c8bd;padding-bottom:14px}
+header b{background:#153a3b;color:#fff;padding:5px 10px;letter-spacing:2px}
+header span,small,.sub{color:#506866;font-size:13px}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:18px 0 0}
+h2{font-size:18px;margin:0 0 12px}p{margin:5px 0}code,.num,b{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+select,button{font:inherit;background:white;color:inherit;border:1px solid #b6c8bd;padding:7px 12px;border-radius:6px;cursor:pointer}
+button:enabled:hover,select:hover{border-color:#08746a;background:#e7f7f0}
+button:disabled{opacity:.4;cursor:default}
+nav{margin:20px 0 16px}nav label{font-weight:600;display:flex;align-items:center;gap:12px}
+select{min-width:255px}
+.panel{border:1px solid #d5dfd6;background:white;border-radius:12px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:15px}
+.dark{background:#153a3b;color:#fff;border:0}
+.dark small,.dark .sub{color:#bbd8d0}
+#headline{margin-top:13px;font-size:22px;line-height:1.3;font-weight:650}
+#event{display:block;color:#a1e9d2;margin:9px 0 15px;font-size:14px;overflow-wrap:anywhere}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.compare div{background:#285052;border-radius:7px;padding:10px 14px}
+.compare strong{display:block;font-size:17px}
+.bad{color:#ffc49e}.ok{color:#9aebcf}
+#note{color:#e1eeeb;font-size:14px}
+#devices{display:grid;gap:8px}
+.device{display:flex;gap:12px;align-items:center;border-radius:8px;background:#f2f5f2;padding:12px}
+.chip{width:40px;line-height:36px;text-align:center;background:#657873;color:white;border:2px dashed white;outline:2px solid #657873;border-radius:4px}
+.device[data-state=ONLINE] .chip{background:#08746a;outline-color:#08746a}
+.device[data-state=LOST] .chip,.device[data-state=DRAINING] .chip{background:#a14b1f;outline-color:#a14b1f}
+.device span:last-child{margin-left:auto;text-align:right;font-size:13px}
+.stats{border-top:1px solid #dae3dc;margin:18px 0 8px;padding-top:10px}
+.stats b{font-size:24px;display:block;line-height:1.2}
+.bar{margin:14px 0}.bar input{flex:1;min-width:55px;accent-color:#08746a;cursor:pointer}
+#counter{white-space:nowrap}#timeline{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:21px}
+#timeline button{font:13px Consolas,monospace;min-width:32px;padding:6px 8px}
+#timeline .late{background:#ffead9;color:#963a13;border-color:#f8c8a5}
+#timeline .commit{background:#e0f3ea;color:#135746}
+#timeline [aria-current=true]{outline:2px solid #123d41;outline-offset:1px;font-weight:bold}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid #e3e9e3}
+th:first-child,td:first-child{text-align:left}tfoot{font-weight:bold;color:#08746a}
+.scroll{overflow:auto}.foot{margin:14px 0}
+@media(max-width:750px){h1{text-wrap:balance}.grid{grid-template-columns:1fr}nav{align-items:stretch;flex-direction:column}nav label{justify-content:space-between}
+select{min-width:0;max-width:79%}.panel{padding:15px}.bar{gap:6px}.bar button{padding:6px 8px}th,td{white-space:nowrap}
+.stats{gap:6px}header span{font-size:11px}.device{gap:8px}.device span:last-child{max-width:42%}
+table{font-size:12px;table-layout:fixed}th,td{padding:5px 2px;white-space:normal}th{text-wrap:balance}}
+</style>
+<main>
+  <header><b>CRASHLAB / 09</b><span>操作系统原理　·　离线模拟</span></header>
+  <h1>设备重插后，旧请求还能算完成吗？</h1>
+  <p class="sub">橙色标出迟到或重复的通知，绿色标出提交。点击事件编号或拖动进度条，比较两条判定规则。</p>
+  <nav><label>场景<select id="scenario"></select></label><span id="prompt"></span></nav>
+  <div class="grid">
+    <section class="panel dark" aria-live="polite">
+      <div class="row"><small id="phase"></small><code id="verdict"></code></div>
+      <div id="headline"></div><code id="event"></code>
+      <div class="compare">
+        <div><small>只核对槽位</small><strong id="control"></strong></div>
+        <div><small>核对代次与轮次</small><strong id="actual" class="ok"></strong></div>
+      </div>
+      <p id="note"></p>
+    </section>
+    <section class="panel">
+      <div class="row"><h2>事件后的设备状态</h2><span id="group" class="sub"></span></div>
+      <div id="devices"></div>
+      <div class="stats" id="stats"></div>
+      <div class="sub" id="checkpoint"></div>
+    </section>
+  </div>
+  <div class="bar"><button id="prev">上一步</button><input id="slider" type="range" min="1" aria-label="当前事件"><span class="num" id="counter"></span><button id="next">下一步</button></div>
+  <div id="timeline" aria-label="事件序列"></div>
+  <section class="panel" id="study">
+    <h2>单次掉卡实验</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>设备数</th><th>调度数</th><th>回滚数</th><th>迟到通知</th><th>仅按槽位误收</th><th>双重检查误收</th></tr></thead>
+      <tbody id="sweep"></tbody><tfoot id="total"></tfoot>
+    </table></div>
+    <p class="sub">枚举第二步的完成顺序、掉卡位置和故障设备。每次都在同一份事件前状态下对照，误收数按通知计，不代表硬件故障概率。</p>
+  </section>
+  <p class="sub foot">此页回放离散事件。训练采用整数算例，昇腾采用合成的健康采样。QEMU 的 PCI 地址复用记录另见实验指导书。</p>
+</main>
+<script type="application/json" id="data">/*REPORT*/</script>
+<script>
+const $ = id => document.getElementById(id)
+const {traces,sweep} = JSON.parse($('data').textContent)
+const labels = {
+  'slot-reuse':['01　同一槽位重新插入','重插前后，设备代次发生了什么变化？'],
+  'loss-rejoin':['02　掉卡后缩容重试','幸存设备也会收到过期结果吗？'],
+  'elastic-drain':['03　扩容与有序退出','新设备在哪一步加入？'],
+  'timeout-retry':['04　超时和无设备等待','所有设备都离线时，请求去了哪里？'],
+  'ascend-health':['05　昇腾 · 健康采样','查询失败和设备缺失有什么区别？'],
+  'ascend-reset':['06　昇腾 · 单设备复位','另一张卡能立即重试吗？'],
+  'ascend-shared-reset':['07　昇腾 · 共享复位域','复位域扩大后，谁还能接单？'],
+  custom:['自定义事件流','观察成员、代次和提交进度。']
+}
+const action = {attach:'检测到设备',ready:'设备就绪',loss:'设备意外离线',start:'请求执行一步',
+  complete:'收到完成通知',tick:'时钟推进',dcmi:'收到健康采样',reset:'发起复位',drain:'请求有序退出',detach:'移除设备'}
+const reason = {
+ 'stale-generation':'代次不符。槽位已属于新设备，旧设备的通知不能改变当前进度。',
+ 'stale-attempt':'轮次已结束，或这个槽位没有参加本轮。设备没换也可能收到迟到的结果。',
+ 'stale-sample':'采样序号没有递增，忽略旧观测。',duplicate:'同一成员在本轮只能完成一次。',
+ partial:'只暂存局部结果。全组完成之前，检查点与样本游标保持不变。',
+ commit:'本轮所有成员均已完成。一起更新权重、动量和样本游标，并与串行执行核对。',
+ lost:'若本轮涉及丢失的设备，则丢弃本轮的局部结果，从最近一次提交重试。',
+ timeout:'隔离未按时返回的设备，使用仍可用的成员重试。',reset:'复位范围内的设备同时进入新代次，恢复就绪后才能加入。',
+ draining:'保留当前轮次的任务，结束后退出。',requested:'在开始时固定成员。中途新上线的设备要等下一轮。',
+ 'unknown-health':'查询异常或结果未知，单凭这一条采样无法判定设备已消失。',
+ missing:'采样明确报告设备不存在，停止向它分配任务。',healthy:'收到正常样本。恢复后仍需就绪事件才能接收任务。'
+}
+const isLate = r => r.result.startsWith('stale-') || r.result === 'duplicate'
+function add(parent,tag,value,style=''){
+  const el = document.createElement(tag)
+  el.textContent=value
+  el.className=style
+  parent.append(el)
+  return el
+}
+let rows, index
+function show(i){
+  if (i<0 || i>=rows.length) return
+  index=i
+  const r=rows[i], e=r.event, c=r.checkpoint, done=e.op==='complete'
+  const wrong=done && r.slot_only && isLate(r)
+  $('phase').textContent='事件 '+(i+1)+'　/　逻辑时钟 '+r.clock
+  $('headline').textContent=action[e.op]+(e.slot===undefined?'':' · 槽位 '+e.slot)
+  $('event').textContent=Object.entries(e).map(([k,v])=>k==='op'?v:k+'='+v).join('  ')
+  $('verdict').textContent=r.result
+  $('control').className=wrong?'bad':''
+  $('control').textContent=done?(wrong?'误接收':r.slot_only?'接收':'拒绝'):'无完成通知'
+  $('actual').textContent=done?(isLate(r)?'拒绝':r.result==='commit'?'接收并提交':'接收并暂存'):'无完成通知'
+  $('note').textContent=reason[r.result] || '查看设备当前代次和本轮成员。管理事件本身不会推进已提交的训练步数。'
+  $('group').textContent=r.waiting?'等待可用设备':r.members.length?'轮次 '+r.attempts+' · '+r.completed.length+'/'+r.members.length+' 已完成':'当前空闲'
+  $('devices').replaceChildren()
+  r.devices.forEach((d,n)=>{
+    const div=add($('devices'),'div','','device')
+    div.dataset.state=d.state
+    add(div,'b','S'+n,'chip')
+    const info=add(div,'div','')
+    add(info,'b',d.state)
+    add(info,'div','代次 '+d.generation+(d.sample>=0?' · 健康值 '+(d.health??'未知'):''),'sub')
+    add(div,'span',r.completed.includes(n)?'已返回':r.members.includes(n)?'等待结果':'未参与本轮')
+  })
+  $('stats').replaceChildren()
+  for(const [name,v] of Object.entries({'已提交步':c.step,'样本游标':c.cursor,'尝试次数':r.attempts,'回滚次数':r.rollbacks})){
+    const box=add($('stats'),'div','')
+    add(box,'small',name)
+    add(box,'b',v)
+  }
+  $('checkpoint').textContent='检查点　权重 '+c.weight+'　动量 '+c.momentum+(r.deadline?'　截止时钟 '+r.deadline:'')
+  $('counter').textContent=(i+1)+' / '+rows.length
+  $('slider').value=i+1
+  $('prev').disabled=i===0
+  $('next').disabled=i===rows.length-1
+  Array.from($('timeline').children).forEach((el,n)=>el.setAttribute('aria-current',n===i))
+}
+function load(){
+  const k=$('scenario').value
+  rows=traces[k]
+  $('prompt').textContent=labels[k][1]
+  $('slider').max=rows.length
+  $('timeline').replaceChildren()
+  rows.forEach((r,i)=>{
+    const b=add($('timeline'),'button',i+1,isLate(r)?'late':r.result==='commit'?'commit':'')
+    b.title=action[r.event.op]+' · '+r.result
+    b.onclick=()=>show(i)
+  })
+  show(k==='slot-reuse'?7:0)
+}
+for(const k of Object.keys(traces)) $('scenario').add(new Option(labels[k][0],k))
+$('scenario').onchange=load
+$('slider').oninput=e=>show(Number(e.target.value)-1)
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+function tableRow(target,values){
+  const row=add($(target),'tr','')
+  for(const v of values) add(row,'td',v.toLocaleString('zh-CN'))
+}
+if(sweep.length){
+  const fields=['cases','rollbacks','stale','slot_only','accepted']
+  for(const r of sweep) tableRow('sweep',[r.width,...fields.map(k=>r[k])])
+  tableRow('total',['合计',...fields.map(k=>sweep.reduce((a,r)=>a+r[k],0))])
+} else $('study').hidden=true
+load()
+</script>
+</html>

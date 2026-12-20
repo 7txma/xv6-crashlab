@@ -1,0 +1,23 @@
+{
+  "size": 2,
+  "profile": "ascend-shared",
+  "addresses": [[0, 0], [0, 1]],
+  "events": [
+    {"op": "attach", "slot": 0},
+    {"op": "attach", "slot": 1},
+    {"op": "dcmi", "card_id": 0, "device_id": 0, "generation": 1, "seq": 1, "rc": 0, "health": 0},
+    {"op": "dcmi", "card_id": 0, "device_id": 1, "generation": 1, "seq": 1, "rc": 0, "health": 0},
+    {"op": "ready", "slot": 0, "generation": 1},
+    {"op": "ready", "slot": 1, "generation": 1},
+    {"op": "start"},
+    {"op": "complete", "slot": 0, "generation": 1, "attempt": 1},
+    {"op": "reset", "slot": 1, "generation": 1},
+    {"op": "complete", "slot": 1, "generation": 1, "attempt": 1},
+    {"op": "dcmi", "card_id": 0, "device_id": 1, "generation": 2, "seq": 1, "rc": -1},
+    {"op": "dcmi", "card_id": 0, "device_id": 1, "generation": 2, "seq": 2, "rc": 0, "health": 0},
+    {"op": "ready", "slot": 1, "generation": 2},
+    {"op": "complete", "slot": 1, "generation": 2, "attempt": 2},
+    {"op": "dcmi", "card_id": 0, "device_id": 0, "generation": 2, "seq": 1, "rc": 0, "health": 0},
+    {"op": "ready", "slot": 0, "generation": 2}
+  ]
+}

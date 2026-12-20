@@ -2,6 +2,18 @@
 
 面向 xv6 文件系统的崩溃一致性验证与故障诊断。
 
+## 第九阶段　从日志槽到设备槽位
+
+操作系统何时可以复用一个 I/O 资源？[课堂实验](labs/stage9/README.md)先用 xv6 的日志轨迹验证持久化边界，再用虚拟加速卡验证设备重插和请求重试后的完成通知。提供题目、参考答案和离线交互演示。[实验设计与结果](docs/stage9.md)分别说明 Linux/QEMU 虚拟显示设备实测、GPU 掉卡模拟和昇腾 NPU 合成事件的适用范围。[AI 辅助记录](docs/stage9-ai.md)
+
+```bash
+python3 scripts/stage9_lab.py results/io-lab
+python3 scripts/stage9.py run --out results/stage9-demo
+python3 scripts/stage9.py replay docs/validation/stage9-hotplug
+```
+
+使用 Python 3.10 以上版本和标准库。打开 `results/stage9-demo/report.html`，在场景 01 的第 8 个事件比较只检查槽位与同时检查设备代次、请求轮次的结果。
+
 ## 第八阶段：一次录制、离线穷举
 
 每个负载只在 QEMU 里运行一次并录下全部块写，崩溃镜像、日志恢复和一致性判定都在宿主机离线完成。设计见 [docs/stage8.md](docs/stage8.md)，2026-12-18 实测见 [REPORT.md](docs/validation/stage8-20261218/REPORT.md)。

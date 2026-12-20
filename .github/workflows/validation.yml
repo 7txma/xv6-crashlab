@@ -25,6 +25,10 @@ jobs:
       - run: python scripts/stage7.py pack --source docs/validation/stage4-20261217 --report results/stage5/report.json --output results/stage7/evidence.zip
       - run: python scripts/stage7.py verify results/stage7/evidence.zip
       - run: python scripts/stage8.py replay docs/validation/stage8-20261218
+      - run: python scripts/stage9.py replay docs/validation/stage9-hotplug
+      - run: python scripts/stage9_lab.py results/io-lab
+      - run: python -m unittest discover -s scripts -p 'test_stage9*.py' -v
+        working-directory: results/io-lab/answer
       - uses: actions/upload-artifact@v4
         with:
           name: evidence-report
