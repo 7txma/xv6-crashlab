@@ -24,6 +24,14 @@ python3 scripts/stage8.py replay docs/validation/stage8-20261218
 
 `replay` 不需要 QEMU，在任何系统上用归档轨迹重算全部判定并与归档结果比对。
 
+## 写屏障实验：一条负载，四个断电点
+
+用同一批实录对比 16 种提交屏障组合。程序自动找到一条含 16 次块写的短负载，用 4 次二值测试区分所有组合。在生成的 `report.html` 中可以切换屏障、查看反例，也可以从测试结果反查组合。[实验设计、复现步骤与适用范围](docs/barriers.md)
+
+```bash
+python3 scripts/barriers.py docs/validation/stage8-20261218 --verify --out results/barriers
+```
+
 ## 第一至七阶段
 
 第一阶段：未修改的官方 xv6 基线、环境搭建、完整 usertests 回归。

@@ -1,0 +1,534 @@
+{
+  "workloads": 13,
+  "transactions": 59,
+  "projections": 26,
+  "base_sha256": "0de734805c80c623fc9fda7a5b4fa7f4a2ca9dcc11c1d32dfaaba2236fefaaf4",
+  "drops": 2,
+  "window": 8,
+  "nested": false,
+  "states": 114640,
+  "judgments": 39447,
+  "probe": {
+    "cuts": [
+      5,
+      9,
+      12,
+      16
+    ],
+    "signatures": {
+      "0000": "1111",
+      "0001": "1011",
+      "0010": "1110",
+      "0011": "1010",
+      "0100": "0111",
+      "0101": "0011",
+      "0110": "0110",
+      "0111": "0010",
+      "1000": "1101",
+      "1001": "1001",
+      "1010": "1100",
+      "1011": "1000",
+      "1100": "0101",
+      "1101": "0001",
+      "1110": "0100",
+      "1111": "0000"
+    },
+    "script": "c:a,w:a:24:1",
+    "file": "b0-r2-01.json.gz",
+    "writes": 16
+  },
+  "minimal": [
+    "1111"
+  ],
+  "policies": [
+    {
+      "keep": "0000",
+      "states": 19056,
+      "classes": {
+        "ok": 5815,
+        "structural": 9493,
+        "atomicity": 3363,
+        "physical-only": 385
+      },
+      "failures": 12856,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0001",
+      "states": 11368,
+      "classes": {
+        "ok": 4263,
+        "structural": 5088,
+        "atomicity": 1823,
+        "physical-only": 194
+      },
+      "failures": 6911,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0010",
+      "states": 10913,
+      "classes": {
+        "ok": 3813,
+        "structural": 5145,
+        "atomicity": 1796,
+        "physical-only": 159
+      },
+      "failures": 6941,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0011",
+      "states": 9378,
+      "classes": {
+        "ok": 3515,
+        "structural": 4196,
+        "atomicity": 1517,
+        "physical-only": 150
+      },
+      "failures": 5713,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0100",
+      "states": 9942,
+      "classes": {
+        "ok": 3821,
+        "structural": 4299,
+        "atomicity": 1642,
+        "physical-only": 180
+      },
+      "failures": 5941,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0101",
+      "states": 4530,
+      "classes": {
+        "ok": 3338,
+        "structural": 856,
+        "atomicity": 288,
+        "physical-only": 48
+      },
+      "failures": 1144,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0110",
+      "states": 4650,
+      "classes": {
+        "ok": 3163,
+        "structural": 1137,
+        "atomicity": 331,
+        "physical-only": 19
+      },
+      "failures": 1468,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "0111",
+      "states": 3670,
+      "classes": {
+        "ok": 3066,
+        "structural": 443,
+        "atomicity": 145,
+        "physical-only": 16
+      },
+      "failures": 588,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 4,
+        "lost": [
+          1
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          3
+        ],
+        "lost_roles": [
+          "log-data"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "1000",
+      "states": 10034,
+      "classes": {
+        "ok": 4023,
+        "structural": 4256,
+        "physical-only": 229,
+        "atomicity": 1526
+      },
+      "failures": 5782,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 5,
+        "lost": [
+          4
+        ],
+        "block": 34,
+        "role": "inode",
+        "lost_blocks": [
+          2
+        ],
+        "lost_roles": [
+          "log-header"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "unreachable allocated inode"
+      }
+    },
+    {
+      "keep": "1001",
+      "states": 4884,
+      "classes": {
+        "ok": 3369,
+        "structural": 1108,
+        "physical-only": 116,
+        "atomicity": 291
+      },
+      "failures": 1399,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 5,
+        "lost": [
+          4
+        ],
+        "block": 34,
+        "role": "inode",
+        "lost_blocks": [
+          2
+        ],
+        "lost_roles": [
+          "log-header"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "unreachable allocated inode"
+      }
+    },
+    {
+      "keep": "1010",
+      "states": 4369,
+      "classes": {
+        "ok": 3011,
+        "structural": 1102,
+        "physical-only": 81,
+        "atomicity": 175
+      },
+      "failures": 1277,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 5,
+        "lost": [
+          4
+        ],
+        "block": 34,
+        "role": "inode",
+        "lost_blocks": [
+          2
+        ],
+        "lost_roles": [
+          "log-header"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "unreachable allocated inode"
+      }
+    },
+    {
+      "keep": "1011",
+      "states": 3670,
+      "classes": {
+        "ok": 2962,
+        "structural": 553,
+        "physical-only": 81,
+        "atomicity": 74
+      },
+      "failures": 627,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 5,
+        "lost": [
+          4
+        ],
+        "block": 34,
+        "role": "inode",
+        "lost_blocks": [
+          2
+        ],
+        "lost_roles": [
+          "log-header"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "unreachable allocated inode"
+      }
+    },
+    {
+      "keep": "1100",
+      "states": 8187,
+      "classes": {
+        "ok": 3369,
+        "structural": 3374,
+        "atomicity": 1310,
+        "physical-only": 134
+      },
+      "failures": 4684,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 8,
+        "lost": [
+          5
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          34
+        ],
+        "lost_roles": [
+          "inode"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "1101",
+      "states": 3670,
+      "classes": {
+        "ok": 3082,
+        "structural": 413,
+        "atomicity": 143,
+        "physical-only": 32
+      },
+      "failures": 556,
+      "failing_workloads": 13,
+      "witness": {
+        "file": "b0-r2-00.json.gz",
+        "script": "c:a",
+        "txn": 1,
+        "cut": 8,
+        "lost": [
+          5
+        ],
+        "block": 2,
+        "role": "log-header",
+        "lost_blocks": [
+          34
+        ],
+        "lost_roles": [
+          "inode"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "directory 1: dangling entry"
+      }
+    },
+    {
+      "keep": "1110",
+      "states": 3509,
+      "classes": {
+        "ok": 2859,
+        "structural": 549,
+        "atomicity": 101
+      },
+      "failures": 650,
+      "failing_workloads": 11,
+      "witness": {
+        "file": "b0-r2-01.json.gz",
+        "script": "c:a,w:a:24:1",
+        "txn": 2,
+        "cut": 9,
+        "lost": [
+          8
+        ],
+        "block": 3,
+        "role": "log-data",
+        "lost_blocks": [
+          2
+        ],
+        "lost_roles": [
+          "log-header"
+        ],
+        "floor": 0,
+        "verdict": "structural",
+        "detail": "inode 16: invalid type"
+      }
+    },
+    {
+      "keep": "1111",
+      "states": 2810,
+      "classes": {
+        "ok": 2810
+      },
+      "failures": 0,
+      "failing_workloads": 0,
+      "witness": null
+    }
+  ]
+}
