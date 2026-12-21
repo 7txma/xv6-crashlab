@@ -14,11 +14,14 @@ BSIZE = 1024
 EVENT = re.compile(rb'CL_(ARM \d+ \d+|OP \d+|RET -?\d+|TE|F|DONE|W \d+ [0-9a-f]*\.)\r?\n')
 
 
-def qemu(kernel, image, command, timeout=60, log=None, until=rb'CL_DONE\r?\n'):
+def qemu(kernel, image, command, timeout=60, log=None, until=rb'CL_DONE\r?\n',
+         *, prompt=b'$ ', panic_line=False):
     """Boot once; type *command* at the first prompt (None: just reach it).
 
     Returns raw console bytes.  Stops when *until* matches the console tail,
     or at the prompt when no command is given.  A guest panic or timeout raises.
+    A different prompt permits stopping at a kernel checkpoint before boot ends.
+    panic_line permits tracing the entire xv6 panic line, up to its newline.
     """
     cmd = ['qemu-system-riscv64', '-machine', 'virt', '-bios', 'none',
            '-kernel', str(kernel), '-m', '128M', '-smp', '1', '-nographic',
@@ -39,9 +42,9 @@ def qemu(kernel, image, command, timeout=60, log=None, until=rb'CL_DONE\r?\n'):
                     if not chunk:
                         raise RuntimeError('QEMU exited early')
                     output.extend(chunk)
-                if b'panic:' in output:
+                if b'panic:' in output and (not panic_line or b'\n' in output[output.index(b'panic:'):]):
                     raise RuntimeError('guest panic: ' + output[-300:].decode(errors='replace'))
-                if not sent and output.endswith(b'$ '):
+                if not sent and output.endswith(prompt):
                     if command is None:
                         return bytes(output)
                     proc.stdin.write((command + '\n').encode())
@@ -61,6 +64,8 @@ def qemu(kernel, image, command, timeout=60, log=None, until=rb'CL_DONE\r?\n'):
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.wait()
+        proc.stdin.close()
+        proc.stdout.close()
 
 
 def parse_events(console):

@@ -126,8 +126,8 @@ def simulate(config):
     return trace
 
 
-def sweep():
-    """Exhaust all one-loss cuts through the first attempt of step 2, 1..4 ranks."""
+def sweep(observe=None):
+    """Exhaust one-loss cuts at step 2. Observe only immutable pre-event facts."""
     rows = []
     for n in range(1, 5):
         cases = rollbacks = stale = slot_only = accepted = 0
@@ -157,7 +157,11 @@ def sweep():
                     require(unchanged['members'] == retry, label)
                     for slot in order:
                         late = done(slot, 2)
-                        slot_only += int(slot_only_match(pool, late))
+                        match = slot_only_match(pool, late)
+                        slot_only += int(match)
+                        if observe is not None:
+                            observe(n, match, pool.device(slot).generation == late['generation'],
+                                    pool.active is not None and pool.active.number == late['attempt'])
                         result = pool.apply(**late)
                         accepted += int(result in ('partial', 'commit'))
                         expected = 'stale-generation' if slot == victim else 'stale-attempt'

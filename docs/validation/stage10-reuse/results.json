@@ -1,0 +1,1468 @@
+{
+  "baseline": "f944d36",
+  "ablation": {
+    "rows": [
+      {
+        "width": 1,
+        "cases": 2,
+        "rollbacks": 1,
+        "stale": 2,
+        "slot_only": 1,
+        "accepted": 0,
+        "matches": {
+          "slot": 1,
+          "generation": 0,
+          "request": 0,
+          "both": 0
+        }
+      },
+      {
+        "width": 2,
+        "cases": 12,
+        "rollbacks": 8,
+        "stale": 24,
+        "slot_only": 8,
+        "accepted": 0,
+        "matches": {
+          "slot": 8,
+          "generation": 8,
+          "request": 0,
+          "both": 0
+        }
+      },
+      {
+        "width": 3,
+        "cases": 72,
+        "rollbacks": 54,
+        "stale": 216,
+        "slot_only": 108,
+        "accepted": 0,
+        "matches": {
+          "slot": 108,
+          "generation": 108,
+          "request": 0,
+          "both": 0
+        }
+      },
+      {
+        "width": 4,
+        "cases": 480,
+        "rollbacks": 384,
+        "stale": 1920,
+        "slot_only": 1152,
+        "accepted": 0,
+        "matches": {
+          "slot": 1152,
+          "generation": 1152,
+          "request": 0,
+          "both": 0
+        }
+      }
+    ],
+    "cases": 566,
+    "notifications": 2162,
+    "matches": {
+      "slot": 1269,
+      "generation": 1268,
+      "request": 0,
+      "both": 0
+    }
+  },
+  "seeds": 13,
+  "transactions": 59,
+  "boundaries": 46,
+  "stats": {
+    "normal": {
+      "ok": 46
+    },
+    "held": {
+      "ok": 46
+    },
+    "early": {
+      "structural": 44,
+      "atomicity": 2
+    },
+    "relaxed": {
+      "structural": 44,
+      "atomicity": 2
+    }
+  },
+  "affected_seeds": 11,
+  "cases": [
+    {
+      "case": "fresh",
+      "current": [
+        2,
+        1
+      ],
+      "reply": [
+        2,
+        1
+      ],
+      "effective": true,
+      "admitted": {
+        "slot": true,
+        "generation": true,
+        "request": true,
+        "both": true
+      },
+      "results": {
+        "slot": {
+          "path": "normal",
+          "errors": 0
+        },
+        "generation": {
+          "path": "normal",
+          "errors": 0
+        },
+        "request": {
+          "path": "normal",
+          "errors": 0
+        },
+        "both": {
+          "path": "normal",
+          "errors": 0
+        }
+      }
+    },
+    {
+      "case": "no_reply",
+      "current": [
+        2,
+        1
+      ],
+      "reply": null,
+      "effective": false,
+      "admitted": {
+        "slot": false,
+        "generation": false,
+        "request": false,
+        "both": false
+      },
+      "results": {
+        "slot": {
+          "path": "held",
+          "errors": 0
+        },
+        "generation": {
+          "path": "held",
+          "errors": 0
+        },
+        "request": {
+          "path": "held",
+          "errors": 0
+        },
+        "both": {
+          "path": "held",
+          "errors": 0
+        }
+      }
+    },
+    {
+      "case": "older_request",
+      "current": [
+        2,
+        1
+      ],
+      "reply": [
+        2,
+        4
+      ],
+      "effective": false,
+      "admitted": {
+        "slot": true,
+        "generation": true,
+        "request": false,
+        "both": false
+      },
+      "results": {
+        "slot": {
+          "path": "early",
+          "errors": 46
+        },
+        "generation": {
+          "path": "early",
+          "errors": 46
+        },
+        "request": {
+          "path": "held",
+          "errors": 0
+        },
+        "both": {
+          "path": "held",
+          "errors": 0
+        }
+      }
+    },
+    {
+      "case": "previous_queue",
+      "current": [
+        2,
+        1
+      ],
+      "reply": [
+        1,
+        1
+      ],
+      "effective": false,
+      "admitted": {
+        "slot": true,
+        "generation": false,
+        "request": true,
+        "both": false
+      },
+      "results": {
+        "slot": {
+          "path": "early",
+          "errors": 46
+        },
+        "generation": {
+          "path": "held",
+          "errors": 0
+        },
+        "request": {
+          "path": "early",
+          "errors": 46
+        },
+        "both": {
+          "path": "held",
+          "errors": 0
+        }
+      }
+    },
+    {
+      "case": "wrapped_tag",
+      "current": [
+        2,
+        1
+      ],
+      "reply": [
+        2,
+        1
+      ],
+      "effective": false,
+      "admitted": {
+        "slot": true,
+        "generation": true,
+        "request": true,
+        "both": true
+      },
+      "results": {
+        "slot": {
+          "path": "early",
+          "errors": 46
+        },
+        "generation": {
+          "path": "early",
+          "errors": 46
+        },
+        "request": {
+          "path": "early",
+          "errors": 46
+        },
+        "both": {
+          "path": "early",
+          "errors": 46
+        }
+      }
+    }
+  ],
+  "trials": [
+    {
+      "source": "b0-r2-01.json.gz",
+      "workload": "c:a,w:a:24:1",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-02.json.gz",
+      "workload": "c:a,u:a",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-03.json.gz",
+      "workload": "c:a,w:a:24:1,u:a",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-03.json.gz",
+      "workload": "c:a,w:a:24:1,u:a",
+      "clear": 16,
+      "reuse": 17,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1 (in use but marked free)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1 (in use but marked free)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-05.json.gz",
+      "workload": "m:d,u:d",
+      "clear": 12,
+      "reuse": 13,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-06.json.gz",
+      "workload": "c:a,w:a:14000:1",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-06.json.gz",
+      "workload": "c:a,w:a:14000:1",
+      "clear": 20,
+      "reuse": 21,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-06.json.gz",
+      "workload": "c:a,w:a:14000:1",
+      "clear": 32,
+      "reuse": 33,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1007 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1007 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-06.json.gz",
+      "workload": "c:a,w:a:14000:1",
+      "clear": 44,
+      "reuse": 45,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1010 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1010 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-06.json.gz",
+      "workload": "c:a,w:a:14000:1",
+      "clear": 56,
+      "reuse": 57,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1013 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1013 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-07.json.gz",
+      "workload": "c:a,w:a:5000:1,t:a,w:a:3000:2",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-07.json.gz",
+      "workload": "c:a,w:a:5000:1,t:a,w:a:3000:2",
+      "clear": 20,
+      "reuse": 21,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-07.json.gz",
+      "workload": "c:a,w:a:5000:1,t:a,w:a:3000:2",
+      "clear": 30,
+      "reuse": 31,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1001 (in use but marked free)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1001 (in use but marked free)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-07.json.gz",
+      "workload": "c:a,w:a:5000:1,t:a,w:a:3000:2",
+      "clear": 36,
+      "reuse": 37,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1001 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1001 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-08.json.gz",
+      "workload": "c:a,l:a:b,u:a,w:b:2000:1",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 25: wrong link count",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 25: wrong link count",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-08.json.gz",
+      "workload": "c:a,l:a:b,u:a,w:b:2000:1",
+      "clear": 16,
+      "reuse": 17,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-08.json.gz",
+      "workload": "c:a,l:a:b,u:a,w:b:2000:1",
+      "clear": 24,
+      "reuse": 25,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "directory 1: dangling entry",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "directory 1: dangling entry",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-09.json.gz",
+      "workload": "m:d,c:d/a,w:d/a:3000:1,u:d/a,u:d",
+      "clear": 12,
+      "reuse": 13,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "unreachable allocated inode",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "unreachable allocated inode",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-09.json.gz",
+      "workload": "m:d,c:d/a,w:d/a:3000:1,u:d/a,u:d",
+      "clear": 18,
+      "reuse": 19,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-09.json.gz",
+      "workload": "m:d,c:d/a,w:d/a:3000:1,u:d/a,u:d",
+      "clear": 30,
+      "reuse": 31,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1 (in use but marked free)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1 (in use but marked free)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-09.json.gz",
+      "workload": "m:d,c:d/a,w:d/a:3000:1,u:d/a,u:d",
+      "clear": 38,
+      "reuse": 39,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "directory 25: invalid dot entries",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "directory 25: invalid dot entries",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 20,
+      "reuse": 21,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 32,
+      "reuse": 33,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1007 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1007 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 44,
+      "reuse": 45,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1010 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1010 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 56,
+      "reuse": 57,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1013 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1013 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 68,
+      "reuse": 69,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1 (in use but marked free)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1 (in use but marked free)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 78,
+      "reuse": 79,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "directory 1: duplicate/empty name",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "directory 1: duplicate/empty name",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 86,
+      "reuse": 87,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 98,
+      "reuse": 99,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 110,
+      "reuse": 111,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1007 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1007 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 122,
+      "reuse": 123,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1010 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1010 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-10.json.gz",
+      "workload": "c:a,w:a:14000:1,u:a,c:b,w:b:14000:2",
+      "clear": 134,
+      "reuse": 135,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1013 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1013 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-11.json.gz",
+      "workload": "c:a,w:a:5000:1,m:d,l:a:d/b,u:a,t:d/b",
+      "clear": 8,
+      "reuse": 9,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-11.json.gz",
+      "workload": "c:a,w:a:5000:1,m:d,l:a:d/b,u:a,t:d/b",
+      "clear": 20,
+      "reuse": 21,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1004 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-11.json.gz",
+      "workload": "c:a,w:a:5000:1,m:d,l:a:d/b,u:a,t:d/b",
+      "clear": 30,
+      "reuse": 31,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 0 (in use but marked free)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 0 (in use but marked free)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-11.json.gz",
+      "workload": "c:a,w:a:5000:1,m:d,l:a:d/b,u:a,t:d/b",
+      "clear": 42,
+      "reuse": 43,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 25: wrong link count",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 25: wrong link count",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-11.json.gz",
+      "workload": "c:a,w:a:5000:1,m:d,l:a:d/b,u:a,t:d/b",
+      "clear": 48,
+      "reuse": 49,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: orphan (allocated with no links)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-11.json.gz",
+      "workload": "c:a,w:a:5000:1,m:d,l:a:d/b,u:a,t:d/b",
+      "clear": 56,
+      "reuse": 57,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "directory 1: dangling entry",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "directory 1: dangling entry",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 12,
+      "reuse": 13,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "directory 26: invalid dot entries",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "directory 26: invalid dot entries",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 22,
+      "reuse": 23,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "unreachable allocated inode",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "unreachable allocated inode",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 28,
+      "reuse": 29,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "inode 16: invalid type",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 40,
+      "reuse": 41,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1006 (leaked)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 1006 (leaked)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 50,
+      "reuse": 51,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 0 (in use but marked free)",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "structural",
+        "detail": "bitmap mismatch at block 0 (in use but marked free)",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 64,
+      "reuse": 65,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "atomicity",
+        "detail": "d/a: size 8072 instead of 10000",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "atomicity",
+        "detail": "d/a: size 8072 instead of 10000",
+        "violation": true
+      }
+    },
+    {
+      "source": "b0-r2-12.json.gz",
+      "workload": "m:d,m:d/e,c:d/a,a:d/a:5000:1,a:d/a:5000:2,u:d/e",
+      "clear": 76,
+      "reuse": 77,
+      "normal": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "held": {
+        "kind": "ok",
+        "detail": "",
+        "violation": false
+      },
+      "early": {
+        "kind": "atomicity",
+        "detail": "d: dir/(2,) instead of dir/(1,); d/a: wrong content; unexpected d/e",
+        "violation": true
+      },
+      "relaxed": {
+        "kind": "atomicity",
+        "detail": "d: dir/(2,) instead of dir/(1,); d/a: wrong content; unexpected d/e",
+        "violation": true
+      }
+    }
+  ]
+}

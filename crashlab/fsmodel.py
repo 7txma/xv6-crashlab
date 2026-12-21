@@ -93,13 +93,15 @@ class Layout:
         return recovered
 
 
-def fsck(layout, data):
+def fsck(layout, data, *, on_file=None, on_blocks=None):
     """Check structural invariants and return the abstract namespace.
 
     Raises ValueError(message) on the first violated invariant.  On success
     returns {path: description}, where regular files carry size, link count,
     a content digest and the canonical path of their inode (so hard links are
     part of the compared state) and directories carry their link count.
+    An optional observer can compare each regular file's bytes to a guest read.
+    on_blocks(path, type, blocks) exposes immutable data-block maps after fsck.
     """
     def require(ok, message):
         if not ok:
@@ -201,13 +203,18 @@ def fsck(layout, data):
 
     state = {}
     for ino, names in paths.items():
-        typ, links, length, _, major, minor = inodes[ino]
+        typ, links, length, blocks, major, minor = inodes[ino]
         for path in names:
+            if on_blocks is not None:
+                on_blocks(path, typ, tuple(blocks[:(length + BSIZE - 1) // BSIZE]))
             if typ == 1:
                 state[path] = ('dir', links)
             elif typ == 2:
+                blob = content(ino)
+                if on_file is not None:
+                    on_file(path, blob)
                 state[path] = ('file', length, links, min(names),
-                               hashlib.blake2b(content(ino), digest_size=8).hexdigest())
+                               hashlib.blake2b(blob, digest_size=8).hexdigest())
             else:
                 state[path] = ('dev', major, minor, links)
     return state

@@ -8,6 +8,10 @@ on:
         description: Run full fresh QEMU crash suite
         type: boolean
         default: false
+      spin:
+        description: Recheck the Promela model with SPIN and GCC
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -25,16 +29,24 @@ jobs:
       - run: python scripts/stage7.py pack --source docs/validation/stage4-20261217 --report results/stage5/report.json --output results/stage7/evidence.zip
       - run: python scripts/stage7.py verify results/stage7/evidence.zip
       - run: python scripts/stage8.py replay docs/validation/stage8-20261218
+      - run: python scripts/barriers.py docs/validation/stage8-20261218 --verify
       - run: python scripts/stage9.py replay docs/validation/stage9-hotplug
       - run: python scripts/stage9_lab.py results/io-lab
       - run: python -m unittest discover -s scripts -p 'test_stage9*.py' -v
         working-directory: results/io-lab/answer
+      - run: python scripts/stage10.py replay docs/validation/stage10-reuse
+      - run: python scripts/stage10.py run --out results/stage10
+      - run: python scripts/stage10.py witness --clear 76 --out results/w76
+      - run: python -I -B results/w76/verify_witness.py
+      - run: python scripts/stage10_lab.py results/stage10-lab --check
       - uses: actions/upload-artifact@v4
         with:
           name: evidence-report
           path: |
             results/stage5
             results/stage7
+            results/stage10
+            results/stage10-lab
   qemu:
     if: github.event_name == 'workflow_dispatch' && inputs.qemu
     runs-on: ubuntu-24.04
@@ -49,6 +61,15 @@ jobs:
       - run: python3 scripts/stage7.py verify results/fresh-bundle/evidence.zip
       - run: python3 scripts/stage8.py run --depth 2 --random 20 --archive results/fresh-stage8
       - run: python3 scripts/stage8.py render results/fresh-stage8
+      - run: python3 scripts/stage8.py replay results/fresh-stage8
+      - run: python3 scripts/stage10.py capture --jobs 2 --out results/fresh-stage10
+      - run: python3 scripts/stage10.py gate --jobs 2 --out results/fresh-gate
+      - run: python3 scripts/stage10.py powercut --jobs 2 --out results/fresh-powercut
+      - run: >-
+          python3 scripts/stage10.py replay docs/validation/stage10-reuse
+          --capture results/fresh-stage10/capture-v1.json
+          --gate results/fresh-gate/gate-v1.json
+          --powercut results/fresh-powercut/powercut-v1.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,3 +79,19 @@ jobs:
             results/fresh-report
             results/fresh-bundle
             results/fresh-stage8
+            results/fresh-stage10
+            results/fresh-gate
+            results/fresh-powercut
+  temporal:
+    if: github.event_name == 'workflow_dispatch' && inputs.spin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y spin gcc
+      - run: python3 scripts/stage10.py spin --out results/fresh-spin
+      - run: python3 scripts/stage10.py replay docs/validation/stage10-reuse --spin results/fresh-spin/spin-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-spin-evidence
+          path: results/fresh-spin

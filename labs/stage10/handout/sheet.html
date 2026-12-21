@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CrashLab　文件与完成通知 · 双面实验单</title>
+<style>
+:root{--navy:#102d39;--accent:#006e60;--wash:#eaf6f1;--mute:#485e6a;--line:#bcccd1;--paper:#fff;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f2;color:var(--navy);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:1.75rem;line-height:1.3;letter-spacing:-.03em}h2{font-size:1.1rem}
+b{font-weight:700}small{font-size:.88em;color:var(--mute)}code{font-family:var(--mono);font-size:.94em}
+.tools{background:var(--navy);color:white;padding:12px 16px}
+.bar{max-width:900px;margin:auto;display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.bar b{margin-right:auto}.bar em{color:#83f1ce;font-style:normal}.bar small{width:100%;color:#e5f2f2}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #88a7a9;background:transparent;color:#fff;padding:.36em .85em;border-radius:7px}
+button.primary{background:#8bf1ca;border-color:#8bf1ca;color:var(--navy)}
+:focus-visible{outline:3px solid #db8027;outline-offset:3px}
+#status{font-size:.9rem;color:#b7ffdf}
+.sheet{margin:24px auto;max-width:900px;padding:36px 48px;background:white;box-shadow:0 6px 32px #2640520c}
+.head,footer,.index{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;justify-content:space-between}
+.head{border-top:4px solid var(--navy);padding-top:.55rem;align-items:baseline}
+.head b,.index b{color:var(--accent)}.head b{font-family:var(--mono);letter-spacing:.07em}
+.head small{font-weight:600}.title{margin:.5rem 0 .85rem}
+section{margin-top:1.1rem;break-inside:avoid}.index{margin-bottom:.45rem}
+.index h2 b{font:700 .88em var(--mono);margin-right:.7em}
+.index small{font:600 .85em var(--mono)}
+.note{background:var(--wash);padding:.5rem .7rem;border-left:3px solid var(--accent)}
+.fields,.triple{display:grid;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.box{display:block;margin:.42rem 0 0;break-inside:avoid}
+.box span{display:block;font-size:.94em;font-weight:600;margin-bottom:.21rem}
+textarea,output{display:block;width:100%;font:inherit;font-size:.94em;line-height:1.6;color:var(--navy);
+padding:.28em .5em;border-radius:5px;border:1px solid var(--line);background:var(--paper);min-width:0;resize:vertical}
+textarea:focus{border-color:var(--accent)}
+output{white-space:pre-wrap;overflow-wrap:anywhere;display:none}
+footer{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.65rem;color:var(--mute);font-size:.84em}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+td,th{border:1px solid var(--line);padding:.28em;text-align:center;font-size:.92em;overflow-wrap:anywhere}
+th{background:#f2f6f7}td textarea,td output{border:0;padding:.1em;text-align:center}
+td.code textarea,td.code output{text-align:left;font-family:var(--mono);font-size:.95em}
+td .box{margin:0}.lines{margin-top:.3rem}
+@media(max-width:650px){
+ .sheet{padding:18px 15px;margin:.65rem auto}.fields,.triple{grid-template-columns:1fr;gap:0}
+ h1{font-size:1.38rem}.index small{font-size:.8rem}.bar{gap:.5rem}.bar b{display:block;width:100%}
+ .table{overflow:auto;padding:5px}table{min-width:640px}
+ button{padding:.5rem .65rem}
+}
+@page{size:A4 portrait;margin:12mm 14mm}
+@media print{
+ html,body{width:auto;background:white;font-size:10pt;line-height:1.4}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .tools,textarea{display:none!important}.sheet{max-width:none;padding:0;margin:0;box-shadow:none}
+ .sheet+.sheet{break-before:page}
+ output{display:block;min-height:calc(var(--rows,2) * 6.6mm + 1.3mm);padding:1mm 1.5mm;line-height:1.45}
+ section{margin-top:4.5mm;break-inside:auto}.index{break-after:avoid}.title{margin:2.7mm 0 3mm}.head{padding-top:1.8mm}
+ .wide{display:block}.wide .box{break-inside:auto}
+ .box{margin-top:1.6mm}.box span{margin-bottom:.8mm}
+ .fields,.triple{gap:3mm}.note{padding:1.8mm 3mm}
+ td output{min-height:calc(var(--rows,1) * 6mm + 1mm)}
+ tr{break-inside:avoid}footer{margin-top:4mm;padding-top:2mm}
+}
+</style>
+</head>
+<body>
+<div class="tools">
+ <div class="bar">
+  <b>Crash<em>Lab</em>　实验单</b>
+  <span id="status" role="status"></span>
+  <button id="open">载入草稿</button>
+  <button class="primary" id="save">保存到本机</button>
+  <button id="print">打印或存 PDF</button>
+  <input id="file" type="file" accept=".json" hidden>
+  <small>填写内容只在当前页内。关闭前保存 JSON，重新打开可载入。请勿填写姓名、学号或设备标识。空白版可用 A4 双面打印，长答案会自动续页。关闭浏览器的页眉页脚。</small>
+ </div>
+</div>
+<noscript>请开启 JavaScript 或使用同目录的 WORKSHEET.md。</noscript>
+<main>
+ <article class="sheet">
+  <header class="head"><b>CRASHLAB　/　10</b><small>操作系统原理　·　文件系统与异步 I/O　　 1 / 2</small></header>
+  <div class="title"><h1>文件一样长，内容就对了吗？</h1></div>
+  <p class="note">先运行 <code>python3 lab.py observe A</code>。先记判断，再查内容。偏移从 0 开始，写序号从 1 开始。</p>
+  <section>
+   <div class="index"><h2><b>01</b>留下预测</h2><small>0–10 min</small></div>
+   <div class="fields">
+    <div data-field="predict">三组都能启动，文件同长，结构正常。我能断言什么？</div>
+    <div data-field="refute">哪项新观测会推翻我的判断？</div>
+   </div>
+  </section>
+  <section>
+   <div class="index"><h2><b>02</b>用块写和读回解释样本 A</h2><small>10–35 min　·　练习 1 / 2</small></div>
+   <div class="triple">
+    <div data-field="writes" data-rows="1">清头 / 槽复用写序号</div>
+    <div data-field="mapping" data-rows="1">甲、乙、丙分别是什么条件？</div>
+    <div data-field="legal" data-rows="1">合法长度有哪些？</div>
+   </div>
+   <div class="fields">
+    <div data-field="firstA">首处差异的偏移、预期值与实读值</div>
+    <div data-field="perA">各文件块差异字节数、全文件合计</div>
+   </div>
+   <div data-field="diagram" data-rows="4">画出旧头、被复用的槽和目的块。结构检查为什么有可能漏掉问题？</div>
+   <div data-field="loss">同一块先后写两次，最后一笔丢失。覆盖层应该读到谁？为什么？</div>
+  </section>
+  <section>
+   <div class="index"><h2><b>03</b>设计两条区分测试和一个正对照</h2><small>35–50 min　·　练习 3</small></div>
+   <p class="lines">末步接收写 1，拒绝写 0。每条时序从空状态开始。每代两个编号。</p>
+   <div class="table" tabindex="0" role="region" aria-label="诊断探针记录">
+    <table>
+     <colgroup><col style="width:10%"><col style="width:45%"><col><col><col><col></colgroup>
+     <thead><tr><th>探针</th><th>完整事件序列</th><th>槽位</th><th>加代次</th><th>加编号</th><th>两者</th></tr></thead>
+     <tbody id="probes"></tbody>
+    </table>
+   </div>
+   <div data-field="limit">说明问题数的下界。改成每代一个编号后，哪些策略还可区分？</div>
+  </section>
+  <footer><span>材料来自 xv6 块写实录与虚拟机读回，具体断电条件由实验设定。</span><b>翻面　→　协议与迁移</b></footer>
+ </article>
+ <article class="sheet">
+  <header class="head"><b>CRASHLAB　/　10</b><small>操作系统原理　·　文件系统与异步 I/O　　 2 / 2</small></header>
+  <div class="title"><h1>哪些证据允许再次发行请求？</h1></div>
+  <p class="note">记录输入、观察和解释。协议只能读取可见字段。把调度器知道的事实和控制器知道的事实分开写。</p>
+  <section>
+   <div class="index"><h2><b>04</b>补全协议，试着推翻它</h2><small>50–75 min　·　练习 4 / 5 / 6</small></div>
+   <div data-field="invariant" data-rows="3">写出分配不变量。取消、成功、重建、超时和排空时，还能维持它吗？</div>
+   <div class="fields">
+    <div data-field="counter" data-rows="3">复现一条误收时序，注明首次错误在哪一步</div>
+    <div data-field="repair" data-rows="3">同一输入下，我的实现逐步做了什么？</div>
+   </div>
+   <div class="fields">
+    <div data-field="safety">编号数、规则、状态数、误收边数 / 总边数</div>
+    <div data-field="service">进度失败数 / 待办状态数，必要的送达前提</div>
+   </div>
+   <div data-field="failure">增加一条自己的测试。若排空确认丢失或可以重放，哪些保证还成立？</div>
+  </section>
+  <section>
+   <div class="index"><h2><b>05</b>先预测，再迁移</h2><small>75–90 min</small></div>
+   <div class="fields">
+    <div data-field="challenge">同伴给出的种子与事件序列</div>
+    <div data-field="predictionB">运行前，预测两种策略的在途键及是否误收</div>
+   </div>
+   <div data-field="transfer">运行后，哪一步支持或推翻了预测？共享复位域中还要检查什么？</div>
+   <div data-field="diskB" data-rows="3">样本 B 的甲乙丙、写序号、合法长度、首处偏移、两字节值和各块差异数</div>
+   <div class="fields">
+    <div data-field="learning">根据哪条证据修正了哪一个判断？区分实测和模型。</div>
+    <div data-field="tools">耗时、提示、困难及实际使用的辅助工具</div>
+   </div>
+  </section>
+  <footer><span>随单提交两个修改过的 Python 文件、自拟测试与终端输出。</span><b>实验单由 OpenAI Codex 辅助制作</b></footer>
+ </article>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=new Map();
+const format='crashlab.worksheet.v1';
+const names=['事件序列','槽位','加代次','加编号','两者'];
+for(const [i,title] of ['1','2','对照'].entries()){
+ const tr=document.createElement('tr');
+ const th=document.createElement('th');th.scope='row';th.textContent=title;tr.append(th);
+ names.forEach((name,j)=>{
+  const cell=document.createElement('td'),div=document.createElement('div');
+  div.dataset.field='probe'+i+'_'+j;div.dataset.rows='1';
+  div.dataset.label='探针 '+title+' '+name;
+  if(!j)cell.className='code';
+  cell.append(div);tr.append(cell);
+ });
+ $('probes').append(tr);
+}
+let dirty=false;
+function progress(){
+ const n=[...fields.values()].filter(f=>f.value.trim()).length;
+ $('status').textContent='已填写 '+n+' / '+fields.size+(dirty?'　未保存':'');
+}
+for(const marker of document.querySelectorAll('[data-field]')){
+ const key=marker.dataset.field, label=document.createElement('label');
+ label.className='box';
+ const box=document.createElement('textarea'),out=document.createElement('output');
+ const rows=Number(marker.dataset.rows||2);box.rows=rows;box.id=key;box.maxLength=1600;
+ if(marker.dataset.label)box.setAttribute('aria-label',marker.dataset.label);
+ else{
+  const text=document.createElement('span');text.textContent=marker.textContent;label.append(text);
+ }
+ box.setAttribute('autocomplete','off');label.htmlFor=key;
+ out.style.setProperty('--rows',String(rows));out.setAttribute('aria-hidden','true');
+ box.addEventListener('input',()=>{dirty=true;out.textContent=box.value;progress()});
+ fields.set(key,box);label.append(box,out);marker.replaceWith(label);
+}
+$('save').onclick=()=>{
+ const entries=Object.fromEntries([...fields].map(([k,box])=>[k,box.value]));
+ const f=new Blob([JSON.stringify({format,entries},null,2)+'\n'],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='crashlab-sheet.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ dirty=false;progress();$('status').textContent+='　请确认下载已完成';
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];$('file').value='';
+ if(!file)return;
+ try{
+  if(file.size>512*1024)throw Error();
+  const {format:kind,entries}=JSON.parse(await file.text());
+  if(kind!==format||!entries||Object.keys(entries).length!==fields.size)throw Error();
+  for(const name of fields.keys()){
+   if(typeof entries[name]!=='string'||entries[name].length>1600)throw Error();
+  }
+  if(dirty&&!confirm('载入会覆盖尚未保存的内容。确认载入吗？'))return;
+  for(const [name,box] of fields){
+   box.value=entries[name];box.nextElementSibling.textContent=box.value;
+  }
+  dirty=false;progress();
+ }catch(e){$('status').textContent='不是本版实验单，原内容保持不变'}
+};
+$('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{
+ for(const box of fields.values())box.nextElementSibling.textContent=box.value;
+ for(const row of document.querySelectorAll('.fields,.triple')){
+  row.classList.toggle('wide',[...row.querySelectorAll('textarea')].some(box=>box.value.length>150));
+ }
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+progress();
+</script>
+</body>
+</html>
