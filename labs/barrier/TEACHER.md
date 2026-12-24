@@ -11,7 +11,7 @@ python3 scripts/barrier_lab.py record results/kernel-barrier         # 重新录
 python3 results/barrier-lab/student/grade.py 学生目录/xv6            # 评一份提交，只取其中的 kernel/
 ```
 
-`student/` 发给学生。`answer/` 里的 `xv6/` 是参考答案。两份补丁是 [starter.patch](starter.patch) 与 [answer.patch](answer.patch)，都以仓库里未改动的 `xv6/` 为基准。
+`student/` 发给学生。[展示页](overview.html)里有参考答案的代码，用于讲评和答辩，不随学生版导出。`answer/` 里的 `xv6/` 是参考答案。两份补丁是 [starter.patch](starter.patch) 与 [answer.patch](answer.patch)，都以仓库里未改动的 `xv6/` 为基准。
 
 ## 参考答案
 

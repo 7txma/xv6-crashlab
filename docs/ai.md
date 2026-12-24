@@ -12,7 +12,7 @@
 
 ## 12 月 24 日　页面重做与写屏障内核实验
 
-**工具**　Claude Code，Anthropic 的编码助手，在云端容器里读写仓库并执行命令。所用模型记录在对应提交的 `Co-Authored-By` 行。
+**工具**　Claude Code，Anthropic 的编码助手，在云端容器里读写仓库并执行命令。所用模型记录在这一轮各次提交的 `Co-Authored-By` 行，可用 `git log --since=2026-12-24 --format=%b` 查看。视频旁白另用了开源语音合成模型 MeloTTS。
 
 **使用场景与产出**
 
@@ -20,7 +20,8 @@
 | --- | --- | --- |
 | 演示用的前端页面按给定的视觉风格全部重做 | 重写四个离线页面的版式、样式和交互，内嵌字体子集；页面里的数据和结论沿用原有内容 | `labs/stage10/demo.html`、`scripts/barriers.html`、`scripts/stage9.html`、`labs/stage10/handout/sheet.html`、`scripts/webfont.py` |
 | 继续优化项目 | 提出并实现写屏障内核实验：参考答案的内核补丁、起始代码、设备侧录制与评分器、导出和归档脚本、离线测试、学生指导书和教师说明 | `labs/barrier/`、`crashlab/blklog.py`、`crashlab/kernlab.py`、`scripts/barrier_lab.py`、`scripts/test_stage8_kernel.py`、`docs/validation/kernel-barrier/` |
-| 同上 | 给第十阶段指导书补写原理、实现指导、与现有实验的比较三节，更新首页 | `labs/stage10/handout/README.md`、`README.md` |
+| 同上 | 给第十阶段指导书补写原理、实现指导、测试方法、与现有实验的比较四节，更新首页，编写提交内容对照表 | `labs/stage10/handout/README.md`、`README.md`、`docs/submission.md` |
+| 做一段带配音和配乐的演示视频，展示页沿用同一视觉风格 | 写分镜和旁白稿，截取真实页面与评分输出，用开源语音合成模型生成旁白，用脚本合成配乐，合成视频；制作内核实验展示页 | `docs/video/`、`labs/barrier/overview.html` |
 
 写屏障内核实验的选题、设计和代码都由 AI 在上述要求下提出并完成，队员负责提出要求、审阅和决定是否采纳。
 

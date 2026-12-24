@@ -105,6 +105,11 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual({k: v['score'] for k, v in self.document['results'].items()}, barrier_lab.SCORES)
         self.assertEqual(self.document['expected'],
                          json.loads((barrier_lab.LESSON / 'expected.json').read_text(encoding='utf-8')))
+        # the overview page opens offline and shows the archived numbers
+        page = (barrier_lab.LESSON / 'overview.html').read_text(encoding='utf-8')
+        self.assertNotRegex(page, r'(src|href)="https?://')
+        total = self.document['results']['answer']['total']
+        self.assertIn(f'<td class=n>{total["writes"]}</td><td class=n>{total["flushes"]}</td>', page)
 
     def test_recompute_answer_and_one_defect_of_each_kind(self):
         names = ['upstream', 'answer', 'without-B4', 'recovery-without-B3']

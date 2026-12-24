@@ -8,7 +8,9 @@
 
 **先修与目标**　建议学过 inode、块 I/O、日志和同步，能阅读 Python。完成后应能用磁盘上的具体字节反驳一次错误判断，写出两条区分通知策略的测试，并说明有限编号何时既能安全复用，又能让任务继续。
 
-**选题与参照**　2026 华东区域赛操作系统原理赛道，方向（2）：在已有实验模块上做拓展和优化。参照的是 MIT xv6-riscv（`xv6/` 目录，版本见 [UPSTREAM_COMMIT](UPSTREAM_COMMIT)）及其文件系统实验。增量有三部分：让学生修改内核的[写屏障实验](labs/barrier/README.md)，两个只用 Python 的课堂实验（[第十阶段](labs/stage10/handout/README.md)、[第九阶段](labs/stage9/README.md)），以及支撑它们的崩溃状态录制、穷举和证据复核工具。AI 工具的使用情况见 [AI 使用说明](docs/ai.md)。
+**选题与参照**　2026 华东区域赛操作系统原理赛道，方向（2）：在已有实验模块上做拓展和优化。参照的是 MIT xv6-riscv（`xv6/` 目录，版本见 [UPSTREAM_COMMIT](UPSTREAM_COMMIT)）及其文件系统实验。增量有三部分：让学生修改内核的[写屏障实验](labs/barrier/README.md)，两个只用 Python 的课堂实验（[第十阶段](labs/stage10/handout/README.md)、[第九阶段](labs/stage9/README.md)），以及支撑它们的崩溃状态录制、穷举和证据复核工具。AI 工具的使用情况见 [AI 使用说明](docs/ai.md)。逐项对照比赛要求的清单见[提交内容对照](docs/submission.md)。
+
+**三分钟演示视频**　[docs/video/crashlab-demo.mp4](docs/video/crashlab-demo.mp4)，分镜和旁白稿见[说明](docs/video/README.md)。内核实验另有一张可离线打开的[展示页](labs/barrier/overview.html)。
 
 ## 内核实验　写屏障：打开磁盘写缓存以后
 
@@ -31,7 +33,7 @@ python3 scripts/barrier_lab.py export results/barrier-lab --check
 | 去掉恢复路径两处刷盘中的任意一处 | 286 至 300 / 112 至 116 | 80，附反例 |
 | 打开缓存但不刷盘 | 300 / 0 | 0，附反例 |
 
-参考答案通过 xv6 的全部 usertests。[学生指导书](labs/barrier/README.md) · [教师说明与答案](labs/barrier/TEACHER.md) · [归档轨迹与评分记录](docs/validation/kernel-barrier/report.json)
+参考答案通过 xv6 的全部 usertests。[展示页](labs/barrier/overview.html) · [学生指导书](labs/barrier/README.md) · [教师说明与答案](labs/barrier/TEACHER.md) · [归档轨迹与评分记录](docs/validation/kernel-barrier/report.json)
 
 ## 第十阶段　从一条旧回复到一个错误字节
 
@@ -163,3 +165,9 @@ python3 scripts/baseline.py
 本项目新增部分聚焦确定性注入、检查判据、自动诊断与最小反例。
 usertests 通过不证明崩溃一致性。
 根目录 LICENSE 适用于新增部分，原始 xv6/LICENSE 需保留。
+
+## 许可
+
+- 源代码按 MIT 许可，见 [LICENSE](LICENSE)。`xv6/` 来自 MIT xv6-riscv，沿用其 MIT 许可。
+- 文档按 CC BY-SA 4.0 发布，见 [LICENSE-docs](LICENSE-docs)。范围是 `xv6/` 以外的 Markdown 文档、实验指导书、实验单、演示页面里的文字与图示，以及演示视频。
+- 页面内嵌的 Noto Serif SC 与 Tinos 字体子集按 SIL OFL 1.1，见 [docs/fonts/OFL.txt](docs/fonts/OFL.txt)。
