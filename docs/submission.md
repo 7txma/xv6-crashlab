@@ -65,6 +65,15 @@
 
 单独成篇，见 [ai.md](ai.md)，其中列出各阶段使用的工具、模型、场景和复核方式。
 
+## 参考与引用来源
+
+- MIT xv6-riscv 源码与教材：<https://github.com/mit-pdos/xv6-riscv>，课程主页 <https://pdos.csail.mit.edu/6.1810/>。本作品的基础版本，整个放在 `xv6/`。
+- MIT 6.1810 文件系统实验（大文件、符号链接）：用于“和现有实验相比”的对照，没有使用其代码。
+- virtio 规范块设备一章（OASIS，<https://github.com/oasis-tcs/virtio-spec>）：写何时稳定的四个条件，FLUSH 请求的格式。
+- QEMU 源码（<https://github.com/qemu/qemu>）：`hw/block/virtio-blk.c` 中未协商 FLUSH 时关闭写缓存的行为，`block/blklogwrites.c` 的日志格式。没有复制其代码。
+- 字体 Noto Serif SC 与 Tinos，SIL OFL 1.1；演示视频旁白用 Kokoro 语音模型经 sherpa-onnx（<https://github.com/k2-fsa/sherpa-onnx>）合成。
+- 第九、第十阶段另行参考的资料列在 [stage9.md](stage9.md) 与 [stage10.md](stage10.md)。
+
 ## 仍需队伍自己完成的事
 
 - 大赛 GitLab 项目的名称和描述（高校名称、队伍 ID、队伍名、选题方向和项目名称）在 GitLab 网页上填写。
