@@ -12,7 +12,7 @@
 
 ## 12 月 24 日　页面重做与写屏障内核实验
 
-**工具**　Claude Code，Anthropic 的编码助手，在云端容器里读写仓库并执行命令。所用模型记录在这一轮各次提交的 `Co-Authored-By` 行，可用 `git log --since=2026-12-24 --format=%b` 查看。视频旁白另用了开源语音合成模型 MeloTTS。
+**工具**　Claude Code，Anthropic 的编码助手，在云端容器里读写仓库并执行命令。所用模型记录在这一轮各次提交的 `Co-Authored-By` 行，可用 `git log --since=2026-12-24 --format=%b` 查看。视频旁白另用了开源语音合成模型 Kokoro v1.1，并用开源语音识别模型 Paraformer 做了听写比对。
 
 **使用场景与产出**
 

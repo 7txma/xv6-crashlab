@@ -17,7 +17,7 @@
 | --- | --- | --- | --- |
 | 写屏障内核实验 | [starter.patch](../labs/barrier/starter.patch)，导出后为 `student/xv6/` | [answer.patch](../labs/barrier/answer.patch)，导出后为 `answer/xv6/` | `python3 scripts/barrier_lab.py export 目录 --check` |
 | 第十阶段课堂实验 | `labs/stage10/starter_exercises.py`、`starter_policy.py` | `labs/stage10/exercises.py`、`crashlab/reuse/policy.py` | `python3 scripts/stage10_lab.py 目录 --check` |
-| 第九阶段课堂实验 | 导出后的 `student/` | 导出后的 `answer/` | `python3 scripts/stage9_lab.py 目录` |
+| 第九阶段课堂实验（补充材料） | 导出后的 `student/` | 导出后的 `answer/` | `python3 scripts/stage9_lab.py 目录` |
 
 - 源代码带注释：内核补丁、评分器和脚本的注释为英文，面向学生的说明为中文。
 - 辅助编译的文件：`xv6/Makefile`；导出的工程自带评分脚本，不依赖仓库其他部分。
@@ -32,6 +32,8 @@
 | 实验测试方法 | [第四节](../labs/barrier/README.md#四测试方法) | [对应一节](../labs/stage10/handout/README.md#实验测试方法) |
 | 和现有实验相比的完善性和创新点 | [第六节](../labs/barrier/README.md#六和现有实验相比的完善性和创新点) | [对应一节](../labs/stage10/handout/README.md#和现有实验相比的完善性和创新点) |
 
+第九阶段是较早完成的课堂实验，[指导书](../labs/stage9/README.md)保持原样，没有按这四项重新编排，作为补充材料提供。
+
 教师用的答案、评分和讲评：[labs/barrier/TEACHER.md](../labs/barrier/TEACHER.md)、[labs/stage10/TEACHER.md](../labs/stage10/TEACHER.md)。
 
 ## 过程性资料与证据
@@ -39,6 +41,20 @@
 - 开发历史：仓库的提交记录，以及各阶段的说明 [stage2.md](stage2.md) 至 [stage10.md](stage10.md)、[barriers.md](barriers.md)。
 - 实测证据：[validation/](validation) 下按阶段归档，绝大部分可以不装 QEMU 重新判定，命令见首页。
 - 演示与答辩材料：[演示视频](video/README.md)、[第十阶段演示页](../labs/stage10/demo.html)、[写屏障内核实验展示页](../labs/barrier/overview.html)、[演示与课程对照](stage10-defense.md)。
+
+## 评分项与对应材料
+
+技术方案给出的“OS 原理”赛道评分权重，以及评审可以直接查看的材料：
+
+| 评分项 | 权重 | 对应材料 |
+| --- | --- | --- |
+| 代码（实验设计） | 30% | `labs/barrier/` 的两份内核补丁，`crashlab/`、`scripts/` 里的录制、穷举与评分代码，`labs/stage10/` 的题目与答案 |
+| 文档（实验指导） | 30% | 上一节列出的两份指导书、两份教师说明，各阶段设计文档 |
+| 有助于操作系统教学 | 10% | 可直接发放的学生版工程、评分器给出的最短反例、离线演示页与实验单、[试课记录模板](../labs/stage10/PILOT.md)（尚无课堂数据） |
+| 文档撰写和代码注释符合软件工程规范 | 10% | 162 项离线测试与持续集成配置、归档证据的复核命令、代码注释、本对照表 |
+| 现场演示 + 答辩 | 20% | [演示视频](video/README.md)、[第十阶段演示页](../labs/stage10/demo.html)、[内核实验展示页](../labs/barrier/overview.html)、[演示与课程对照](stage10-defense.md) |
+
+答辩用的幻灯片不在仓库里。技术方案要求在答辩材料中用单独章节说明参照版本及增量贡献，可直接引用本文第一节。
 
 ## 开源协议
 

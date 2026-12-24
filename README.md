@@ -10,7 +10,7 @@
 
 **选题与参照**　2026 华东区域赛操作系统原理赛道，方向（2）：在已有实验模块上做拓展和优化。参照的是 MIT xv6-riscv（`xv6/` 目录，版本见 [UPSTREAM_COMMIT](UPSTREAM_COMMIT)）及其文件系统实验。增量有三部分：让学生修改内核的[写屏障实验](labs/barrier/README.md)，两个只用 Python 的课堂实验（[第十阶段](labs/stage10/handout/README.md)、[第九阶段](labs/stage9/README.md)），以及支撑它们的崩溃状态录制、穷举和证据复核工具。AI 工具的使用情况见 [AI 使用说明](docs/ai.md)。逐项对照比赛要求的清单见[提交内容对照](docs/submission.md)。
 
-**三分钟演示视频**　[docs/video/crashlab-demo.mp4](docs/video/crashlab-demo.mp4)，分镜和旁白稿见[说明](docs/video/README.md)。内核实验另有一张可离线打开的[展示页](labs/barrier/overview.html)。
+**演示视频（三分半）**　[docs/video/crashlab-demo.mp4](docs/video/crashlab-demo.mp4)，分镜和旁白稿见[说明](docs/video/README.md)。内核实验另有一张可离线打开的[展示页](labs/barrier/overview.html)。
 
 ## 内核实验　写屏障：打开磁盘写缓存以后
 
@@ -59,7 +59,7 @@ python3 scripts/stage10_lab.py results/stage10-lab --check
 ### 三种用法
 
 - **学生**　参阅[实验指导书](labs/stage10/handout/README.md)，选用[双面实验单](labs/stage10/handout/sheet.html)或[纯文本版](labs/stage10/handout/WORKSHEET.md)。从编写覆盖层到实现协议，再在未知输入上验证。
-- **教师**　参阅[评分与参考答案](labs/stage10/TEACHER.md)和[试课记录](labs/stage10/PILOT.md)。完成网页预测后，在“错块从哪里来”一页或目录里打开“课堂展板”，可按所选案例投影或打印 A3 横版。用 `python3 scripts/stage10.py faults --show reuse_timeout` 观察把超时当作排空的后果。
+- **教师**　参阅[评分与参考答案](labs/stage10/TEACHER.md)和[试课记录模板](labs/stage10/PILOT.md)（尚无课堂数据）。完成网页预测后，在“错块从哪里来”一页或目录里打开“课堂展板”，可按所选案例投影或打印 A3 横版。用 `python3 scripts/stage10.py faults --show reuse_timeout` 观察把超时当作排空的后果。
 - **复核与答辩**　参阅[设计、实测与局限](docs/stage10.md)、[证据索引](docs/stage10-evidence.md)、[演示与课程对照](docs/stage10-defense.md)和[AI 辅助记录](docs/stage10-ai.md)。三组 RISC-V 客户机复验均需显式启动，默认命令不会启动 QEMU。
 
 只想查证一个错误块时，可以取出案例 B。第二条命令只用导出目录和 Python 标准库，独立解析 xv6 日志头、目录与 inode，核对三份完整读回。
