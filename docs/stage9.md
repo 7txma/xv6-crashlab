@@ -15,7 +15,7 @@ python3 scripts/stage9.py replay docs/validation/stage9-hotplug
 python3 scripts/stage9.py run --scenario workloads/stage9-ascend.json --out results/stage9-ascend
 ```
 
-打开 `results/stage9-demo/report.html`。数据嵌入页面，可断网演示。`report.json` 保存每步输入、判定、设备状态、在途成员和检查点。`replay` 重新生成内置场景和枚举结果，或重新执行自定义报告中的配置，逐项比对 JSON。它验证可复现性，不能证明归档来源。QEMU 的单独记录由 `test_stage9.py` 检查，重新观测需要启动虚拟机。
+打开 `results/stage9-demo/report.html`。数据嵌入页面，可断网演示。第一页逐步回放，第二页是掉卡枚举，用左右方向键翻页。`report.json` 保存每步输入、判定、设备状态、在途成员和检查点。`replay` 重新生成内置场景和枚举结果，或重新执行自定义报告中的配置，逐项比对 JSON。它验证可复现性，不能证明归档来源。QEMU 的单独记录由 `test_stage9.py` 检查，重新观测需要启动虚拟机。
 
 | 课堂环节 | 操作 | 需要解释的现象 |
 | --- | --- | --- |

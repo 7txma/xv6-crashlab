@@ -349,4 +349,4 @@ python3 scripts/stage10.py domain --size 2 --first 1 --second 2
 
 [证据手册](stage10-evidence.md) 给出命令、格式、故障定位和重新采集条件。[教师用页](../labs/stage10/TEACHER.md) 提供解答与迁移任务。[答辩和课程对照](stage10-defense.md) 列出仍需核实的资料。真实课程原题、课堂试做、团队贡献与最终授权不能由模拟替代。
 
-本阶段使用 OpenAI Codex（GPT-6）辅助调研、设计、编码、运行测试和撰写材料。[交互与验证摘要](stage10-ai.md) 列出对应成果。项目与上游原有许可未变。参赛前还需团队确认文档授权及往期工作记录。
+本阶段使用 OpenAI Codex（GPT-6）辅助调研、设计、编码、运行测试和撰写材料。离线网页、实验单和第八、九阶段报告页的版式由 Claude Code 辅助重做。[交互与验证摘要](stage10-ai.md) 列出对应成果。项目与上游原有许可未变。页面内嵌的 Noto Serif SC 与 Tinos 字形子集均按 [SIL OFL 1.1](fonts/OFL.txt) 使用。参赛前还需团队确认文档授权及往期工作记录。

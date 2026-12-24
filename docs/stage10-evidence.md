@@ -99,7 +99,7 @@ python3 scripts/stage10.py run --out results/stage10
 python3 scripts/stage10_lab.py results/stage10-lab --check
 ```
 
-`run` 输出 `report.md`、`report.json` 和完全自包含的 `report.html`。`labs/stage10/demo.html` 是同版可直接打开的快照。测试比较新报告与快照。无浏览器可用 `bytes`、`trace`、`faults`、`domain`、`witness` 和 Markdown。完整原始串口仍在归档内，网页为可读性截去了长块数据。
+`run` 输出 `report.md`、`report.json` 和完全自包含的 `report.html`。`labs/stage10/demo.html` 是同版可直接打开的快照。测试比较新报告与快照。改动页面文字后，用 `scripts/webfont.py` 重新嵌入字形，否则新字会退回系统字体。无浏览器可用 `bytes`、`trace`、`faults`、`domain`、`witness` 和 Markdown。完整原始串口仍在归档内，网页为可读性截去了长块数据。
 
 `--check` 在工程外的空目录运行刚导出的学生版与答案版。学生版初始必须恰好有六个指定断言失败，另四项通过，无运行错误。学生完成后只需要通过十项公开测试。答案版另有五个迁移测试。不要向学生分发参考实现或含完整诊断结果的主工程。
 
