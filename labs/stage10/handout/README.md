@@ -100,4 +100,4 @@ python3 lab.py investigate B
 
 `data/` 含第八阶段的基础镜像和第 12 号种子轨迹，以及从第十阶段 QEMU 串口实测提取的完整文件字节。`workloads/clrun.c` 给出写入算法，`crashlab/fsmodel.py` 实现恢复和结构检查，`crashlab/reuse/protocol.py` 是控制器，`exhaust.py` 是独立观察者。控制器中的按编号跨代隔离仅供比较。
 
-丢写条件和通知时序由实验设计，QEMU 负责运行 xv6。本实验不操作设备，不声称真实硬件有同样故障。保留项目与 xv6 许可。实验代码、材料和测试由 OpenAI Codex（GPT-6）辅助制作。提交个人作业时请根据课程规定记录自己的实际 AI 使用情况。
+丢写条件和通知时序由实验设计，QEMU 负责运行 xv6。本实验不操作设备，不声称真实硬件有同样故障。保留项目与 xv6 许可。实验代码、材料和测试由 OpenAI Codex（GPT-6）辅助制作，实验单版式由 Claude Code 辅助重做。提交个人作业时请根据课程规定记录自己的实际 AI 使用情况。

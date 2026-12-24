@@ -13,7 +13,7 @@ python3 scripts/barriers.py docs/validation/stage8-20261218 --drops 1 --window 2
 python3 -m unittest discover -s scripts -p 'test_stage*.py' -v
 ```
 
-打开 `results/barriers/report.html` 可离线切换屏障、查看一个反例和反查四项测试结果。机器可读的对照见 [report.json](validation/barrier-study/report.json)。每个策略的 `witness` 按操作数、断电位置、丢写数和文件名挑选，在对应种子的最早失败位置展示。编号 W 从 1 开始，只数块写，不计 FLUSH。
+打开 `results/barriers/report.html` 可离线切换屏障、查看一个反例和反查四项测试结果，共四页，用左右方向键翻页。机器可读的对照见 [report.json](validation/barrier-study/report.json)。每个策略的 `witness` 按操作数、断电位置、丢写数和文件名挑选，在对应种子的最早失败位置展示。编号 W 从 1 开始，只数块写，不计 FLUSH。
 
 ## 单独移除一处屏障
 

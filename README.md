@@ -4,7 +4,7 @@
 
 三个文件都能打开，都是 8,072 字节，文件系统结构检查也都通过。它们的内容一定相同吗？从一次 `cat d/a` 开始，追到日志槽里被放错位置的数据，再决定一条完成通知有没有权力放行下一笔写。
 
-**第一次使用**　下载并解压工程，直接用浏览器打开 [离线实验页](labs/stage10/demo.html)。仓库网页只显示源码时，请打开本地文件。先做样本 A 的预测，再看字节。全部内容已嵌入，不用联网、安装软件或接入设备。
+**第一次使用**　下载并解压工程，直接用浏览器打开 [离线实验页](labs/stage10/demo.html)。仓库网页只显示源码时，请打开本地文件。用左右方向键翻页，右下角可打开目录。先做样本 A 的预测，再看字节。全部内容已嵌入，不用联网、安装软件或接入设备。
 
 **先修与目标**　建议学过 inode、块 I/O、日志和同步，能阅读 Python。完成后应能用磁盘上的具体字节反驳一次错误判断，写出两条区分通知策略的测试，并说明有限编号何时既能安全复用，又能让任务继续。
 
@@ -24,7 +24,7 @@ python3 scripts/stage10_lab.py results/stage10-lab --check
 | --- | --- | --- |
 | 0–45 秒 | 字节取证选 A，提交预测，跳到首处差异 | 结构检查为什么漏过了一个文件块 |
 | 45–105 秒 | 通知回放选同代绕回，保留两个编号，停在旧通知。切换到二元组隔离 | 相同的回复字段为什么有时要暂停发行 |
-| 105–145 秒 | 走到末步，点“核对这个磁盘切面”，改成清头丢失，比较两次启动 | 排空、FLUSH、下一次日志写分别在什么时候发生 |
+| 105–145 秒 | 走到末步，翻到下一页，点“核对这个磁盘切面”，改成清头丢失，比较两次启动 | 排空、FLUSH、下一次日志写分别在什么时候发生 |
 | 145–180 秒 | 用黑盒诊断辨认未知策略，回到迁移题 B | 哪些错误只能通过内容和进度检出来 |
 
 **自己出一道题**　在网页“自拟时序”里依次点提交、合法回复、提交。禁止后续取消和重建，猜猜还差几步可能误收。程序从当前状态给出最短反例，也可以让同一个请求正常完成。改用按二元组隔离，重放相同输入。命令行可用 `python3 scripts/stage10.py plan --rule both --tags 2 --steady submit good submit`。见[推导与逐状态检验](docs/stage10.md#换一个起点还差几步会误收)。
@@ -32,7 +32,7 @@ python3 scripts/stage10_lab.py results/stage10-lab --check
 ### 三种用法
 
 - **学生**　参阅[实验指导书](labs/stage10/handout/README.md)，选用[双面实验单](labs/stage10/handout/sheet.html)或[纯文本版](labs/stage10/handout/WORKSHEET.md)。从编写覆盖层到实现协议，再在未知输入上验证。
-- **教师**　参阅[评分与参考答案](labs/stage10/TEACHER.md)和[试课记录](labs/stage10/PILOT.md)。完成网页预测后，在块溯源图下打开“课堂展板”，可按所选案例投影或打印 A3 横版。用 `python3 scripts/stage10.py faults --show reuse_timeout` 观察把超时当作排空的后果。
+- **教师**　参阅[评分与参考答案](labs/stage10/TEACHER.md)和[试课记录](labs/stage10/PILOT.md)。完成网页预测后，在“错块从哪里来”一页或目录里打开“课堂展板”，可按所选案例投影或打印 A3 横版。用 `python3 scripts/stage10.py faults --show reuse_timeout` 观察把超时当作排空的后果。
 - **复核与答辩**　参阅[设计、实测与局限](docs/stage10.md)、[证据索引](docs/stage10-evidence.md)、[演示与课程对照](docs/stage10-defense.md)和[AI 辅助记录](docs/stage10-ai.md)。三组 RISC-V 客户机复验均需显式启动，默认命令不会启动 QEMU。
 
 只想查证一个错误块时，可以取出案例 B。第二条命令只用导出目录和 Python 标准库，独立解析 xv6 日志头、目录与 inode，核对三份完整读回。
@@ -60,7 +60,7 @@ python3 scripts/stage9.py run --out results/stage9-demo
 python3 scripts/stage9.py replay docs/validation/stage9-hotplug
 ```
 
-使用 Python 3.10 以上版本和标准库。打开 `results/stage9-demo/report.html`，在场景 01 的第 8 个事件比较只检查槽位与同时检查设备代次、请求轮次的结果。
+使用 Python 3.10 以上版本和标准库。打开 `results/stage9-demo/report.html`，在场景 01 的第 8 个事件比较只检查槽位与同时检查设备代次、请求轮次的结果。蓝色数字是控制器此刻持有的，红色数字是通知带来的，叠不齐就不能接收。
 
 ## 第八阶段：一次录制、离线穷举
 
