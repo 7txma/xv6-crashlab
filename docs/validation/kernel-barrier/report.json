@@ -1,0 +1,941 @@
+{
+ "format": "crashlab.barrier-lab.v1",
+ "versions": {
+  "qemu-system-riscv64": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "riscv64-linux-gnu-gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+ },
+ "expected": {
+  "c:a": "8ab863be71e466dd5e544be8dec7edcca5bdd84c8a304f2aef8168553517a2a7",
+  "c:a,w:a:24:1": "feebe8fb163a7622475f84d281c3a5d23de8f0135e0edc2396354c880d19be3c",
+  "c:a,w:a:3000:1,w:a:3000:2": "24cf06eeb77507908cf200781d0fec3aa72c69c17cdac3e8fd58ee7fe3d8a4d9",
+  "c:a,a:a:5000:1,a:a:5000:2": "5e9ce6ce8dd564b110d29d5427f3c2c4214f0c457b67d5ac52ae9b4100682790",
+  "c:a,w:a:2000:3,t:a,w:a:1500:4": "8aea58b30ec15affe4ef2ebd5ad3490ed0e3cb0b3b7f8be3e4441acf8d5b7a64",
+  "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a": "c9b9acba12412243a56b2aeba08850ea8e513941808a37228e54035b223cdbaf",
+  "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x": "33da92e5832e090ec21d6a8f8493074640902dfb3d132f9773fcfe3d1c78ed53",
+  "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b": "bf1b009e6c8d0db635a24a758a07ac6721cbf8680969d1ca9cbb8e28f238170f"
+ },
+ "results": {
+  "upstream": {
+   "score": 0,
+   "points": {
+    "driver": 0,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 0
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 8
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 16
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 30
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 56
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 34
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 54
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 38
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 54,
+     "flushes": 54
+    }
+   ],
+   "total": {
+    "transactions": 28,
+    "writes": 290,
+    "flushes": 290
+   },
+   "states": {
+    "run": 588,
+    "recovery": 154
+   },
+   "counterexample": null,
+   "relapse": null
+  },
+  "starter": {
+   "score": 0,
+   "points": {
+    "driver": 0,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 0
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 8
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 16
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 30
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 56
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 34
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 54
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 38
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 54,
+     "flushes": 54
+    }
+   ],
+   "total": {
+    "transactions": 28,
+    "writes": 290,
+    "flushes": 290
+   },
+   "states": {
+    "run": 588,
+    "recovery": 154
+   },
+   "counterexample": null,
+   "relapse": null
+  },
+  "answer": {
+   "score": 100,
+   "points": {
+    "driver": 20,
+    "crash": 40,
+    "cost": 20,
+    "recovery": 20
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 4
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 8
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 12
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 20
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 16
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 24
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 12
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 50,
+     "flushes": 16
+    }
+   ],
+   "total": {
+    "transactions": 28,
+    "writes": 286,
+    "flushes": 112
+   },
+   "states": {
+    "run": 2214,
+    "recovery": 187
+   },
+   "counterexample": null,
+   "relapse": null
+  },
+  "without-B1": {
+   "score": 40,
+   "points": {
+    "driver": 20,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 20
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 3
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 6
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 15
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 12
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 18
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 54,
+     "flushes": 12
+    }
+   ],
+   "total": {
+    "transactions": 28,
+    "writes": 290,
+    "flushes": 84
+   },
+   "states": {
+    "run": 2755,
+    "recovery": 187
+   },
+   "counterexample": {
+    "p": 4,
+    "lost": [
+     [
+      1,
+      "log-data",
+      3
+     ]
+    ],
+    "detail": "directory 1: dangling entry",
+    "txn": 1,
+    "op": -1,
+    "last_write": {
+     "block": 2,
+     "role": "log-header"
+    },
+    "verdict": "structural",
+    "script": "c:a",
+    "cut": 4
+   },
+   "relapse": null
+  },
+  "without-B2": {
+   "score": 40,
+   "points": {
+    "driver": 20,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 20
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 3
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 6
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 15
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 12
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 18
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 4,
+     "writes": 44,
+     "flushes": 12
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 5,
+     "writes": 64,
+     "flushes": 15
+    }
+   ],
+   "total": {
+    "transactions": 30,
+    "writes": 306,
+    "flushes": 90
+   },
+   "states": {
+    "run": 2595,
+    "recovery": 187
+   },
+   "counterexample": {
+    "p": 6,
+    "lost": [
+     [
+      4,
+      "log-header",
+      2
+     ]
+    ],
+    "detail": "unreachable allocated inode",
+    "txn": 1,
+    "op": -1,
+    "last_write": {
+     "block": 34,
+     "role": "inode"
+    },
+    "verdict": "structural",
+    "script": "c:a",
+    "cut": 5
+   },
+   "relapse": null
+  },
+  "without-B3": {
+   "score": 40,
+   "points": {
+    "driver": 20,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 20
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 3
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 6
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 15
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 12
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 18
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 54,
+     "flushes": 12
+    }
+   ],
+   "total": {
+    "transactions": 28,
+    "writes": 290,
+    "flushes": 84
+   },
+   "states": {
+    "run": 2755,
+    "recovery": 187
+   },
+   "counterexample": {
+    "p": 10,
+    "lost": [
+     [
+      5,
+      "inode",
+      34
+     ]
+    ],
+    "detail": "directory 1: dangling entry",
+    "txn": 1,
+    "op": -1,
+    "last_write": {
+     "block": 2,
+     "role": "log-header"
+    },
+    "verdict": "structural",
+    "script": "c:a",
+    "cut": 8
+   },
+   "relapse": null
+  },
+  "without-B4": {
+   "score": 40,
+   "points": {
+    "driver": 20,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 20
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 3
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 6
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 15
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 12
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 18
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 9
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 5,
+     "writes": 64,
+     "flushes": 15
+    }
+   ],
+   "total": {
+    "transactions": 29,
+    "writes": 300,
+    "flushes": 87
+   },
+   "states": {
+    "run": 2738,
+    "recovery": 187
+   },
+   "counterexample": {
+    "p": 12,
+    "lost": [
+     [
+      8,
+      "log-header",
+      2
+     ]
+    ],
+    "detail": "inode 16: invalid type",
+    "txn": 2,
+    "op": -1,
+    "last_write": {
+     "block": 3,
+     "role": "log-data"
+    },
+    "verdict": "structural",
+    "script": "c:a,w:a:24:1",
+    "cut": 9
+   },
+   "relapse": null
+  },
+  "recovery-without-B3": {
+   "score": 80,
+   "points": {
+    "driver": 20,
+    "crash": 40,
+    "cost": 20,
+    "recovery": 0
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 4
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 8
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 12
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 20
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 16
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 24
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 4,
+     "writes": 48,
+     "flushes": 16
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 54,
+     "flushes": 16
+    }
+   ],
+   "total": {
+    "transactions": 29,
+    "writes": 300,
+    "flushes": 116
+   },
+   "states": {
+    "run": 2372,
+    "recovery": 216
+   },
+   "counterexample": null,
+   "relapse": {
+    "p": 28,
+    "lost": [
+     [
+      13,
+      "bitmap",
+      46
+     ]
+    ],
+    "detail": "bitmap mismatch at block 995 (in use but marked free)",
+    "txn": 2,
+    "op": -1,
+    "last_write": {
+     "block": 2,
+     "role": "log-header"
+    },
+    "verdict": "structural",
+    "script": "c:a,w:a:24:1 | c:z,w:z:900:7",
+    "cut": 16
+   }
+  },
+  "recovery-without-B4": {
+   "score": 80,
+   "points": {
+    "driver": 20,
+    "crash": 40,
+    "cost": 20,
+    "recovery": 0
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 4
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 8
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 12
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 20
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 16
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 24
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 12
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 4,
+     "writes": 50,
+     "flushes": 16
+    }
+   ],
+   "total": {
+    "transactions": 28,
+    "writes": 286,
+    "flushes": 112
+   },
+   "states": {
+    "run": 2214,
+    "recovery": 191
+   },
+   "counterexample": null,
+   "relapse": {
+    "p": 30,
+    "lost": [
+     [
+      16,
+      "log-header",
+      2
+     ]
+    ],
+    "detail": "bitmap mismatch at block 0 (in use but marked free)",
+    "txn": 3,
+    "op": -1,
+    "last_write": {
+     "block": 3,
+     "role": "log-data"
+    },
+    "verdict": "structural",
+    "script": "c:a,w:a:24:1 | c:z,w:z:900:7",
+    "cut": 17
+   }
+  },
+  "no-barriers": {
+   "score": 0,
+   "points": {
+    "driver": 0,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 0
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 0
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 0
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 0
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 0
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 0
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 0
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 0
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 5,
+     "writes": 64,
+     "flushes": 0
+    }
+   ],
+   "total": {
+    "transactions": 29,
+    "writes": 300,
+    "flushes": 0
+   },
+   "states": {
+    "run": 9764,
+    "recovery": 257
+   },
+   "counterexample": {
+    "p": 4,
+    "lost": [
+     [
+      1,
+      "log-data",
+      3
+     ]
+    ],
+    "detail": "directory 1: dangling entry",
+    "txn": 1,
+    "op": -1,
+    "last_write": {
+     "block": 2,
+     "role": "log-header"
+    },
+    "verdict": "structural",
+    "script": "c:a",
+    "cut": 4
+   },
+   "relapse": {
+    "p": 28,
+    "lost": [
+     [
+      13,
+      "bitmap",
+      46
+     ]
+    ],
+    "detail": "bitmap mismatch at block 995 (in use but marked free)",
+    "txn": 2,
+    "op": -1,
+    "last_write": {
+     "block": 2,
+     "role": "log-header"
+    },
+    "verdict": "structural",
+    "script": "c:a,w:a:24:1 | c:z,w:z:900:7",
+    "cut": 16
+   }
+  },
+  "flush-every-write": {
+   "score": 0,
+   "points": {
+    "driver": 0,
+    "crash": 0,
+    "cost": 0,
+    "recovery": 0
+   },
+   "rows": [
+    {
+     "script": "c:a",
+     "transactions": 1,
+     "writes": 8,
+     "flushes": 8
+    },
+    {
+     "script": "c:a,w:a:24:1",
+     "transactions": 2,
+     "writes": 16,
+     "flushes": 16
+    },
+    {
+     "script": "c:a,w:a:3000:1,w:a:3000:2",
+     "transactions": 3,
+     "writes": 30,
+     "flushes": 30
+    },
+    {
+     "script": "c:a,a:a:5000:1,a:a:5000:2",
+     "transactions": 5,
+     "writes": 56,
+     "flushes": 56
+    },
+    {
+     "script": "c:a,w:a:2000:3,t:a,w:a:1500:4",
+     "transactions": 4,
+     "writes": 34,
+     "flushes": 34
+    },
+    {
+     "script": "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a",
+     "transactions": 6,
+     "writes": 54,
+     "flushes": 54
+    },
+    {
+     "script": "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x",
+     "transactions": 3,
+     "writes": 38,
+     "flushes": 38
+    },
+    {
+     "script": "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b",
+     "transactions": 3,
+     "writes": 52,
+     "flushes": 52
+    }
+   ],
+   "total": {
+    "transactions": 27,
+    "writes": 288,
+    "flushes": 288
+   },
+   "states": {
+    "run": 584,
+    "recovery": 150
+   },
+   "counterexample": null,
+   "relapse": null
+  }
+ }
+}

@@ -8,6 +8,31 @@
 
 **先修与目标**　建议学过 inode、块 I/O、日志和同步，能阅读 Python。完成后应能用磁盘上的具体字节反驳一次错误判断，写出两条区分通知策略的测试，并说明有限编号何时既能安全复用，又能让任务继续。
 
+**选题与参照**　2026 华东区域赛操作系统原理赛道，方向（2）：在已有实验模块上做拓展和优化。参照的是 MIT xv6-riscv（`xv6/` 目录，版本见 [UPSTREAM_COMMIT](UPSTREAM_COMMIT)）及其文件系统实验。增量有三部分：让学生修改内核的[写屏障实验](labs/barrier/README.md)，两个只用 Python 的课堂实验（[第十阶段](labs/stage10/handout/README.md)、[第九阶段](labs/stage9/README.md)），以及支撑它们的崩溃状态录制、穷举和证据复核工具。AI 工具的使用情况见 [AI 使用说明](docs/ai.md)。
+
+## 内核实验　写屏障：打开磁盘写缓存以后
+
+上游 xv6 拒绝了 virtio 的 FLUSH 特性，QEMU 因此每写一块就刷一次盘。这个实验要学生在 `virtio_disk.c` 里实现刷盘请求，再到 `log.c` 的提交和恢复路径上找出必须刷盘的位置，做到任何时刻断电都能恢复，同时每个事务只刷 4 次。
+
+```bash
+python3 scripts/barrier_lab.py replay docs/validation/kernel-barrier
+python3 scripts/barrier_lab.py export results/barrier-lab --check
+```
+
+第一条不需要 QEMU，由归档的磁盘轨迹重算十一个内核的得分。第二条需要 Linux 或 WSL、QEMU 和 RISC-V 工具链，导出 `student/` 与 `answer/` 两个工程并各评一次分，起始代码应得 0 分，参考答案 100 分，全程约半分钟。
+
+评分器不改被测内核。QEMU 的 `blklogwrites` 在设备一侧记下磁盘收到的每次写和刷盘，包括三个处理器并发的负载；断电状态在宿主机上穷举，失败时打印最早的反例。
+
+| 内核 | 八组负载的写 / 刷盘 | 得分 |
+| --- | --- | --- |
+| 上游 xv6 | 290 / 290 | 0，每写必刷 |
+| 参考答案 | 286 / 112 | 100 |
+| 去掉提交路径四处刷盘中的任意一处 | 290 至 306 / 84 至 90 | 40，附反例 |
+| 去掉恢复路径两处刷盘中的任意一处 | 286 至 300 / 112 至 116 | 80，附反例 |
+| 打开缓存但不刷盘 | 300 / 0 | 0，附反例 |
+
+参考答案通过 xv6 的全部 usertests。[学生指导书](labs/barrier/README.md) · [教师说明与答案](labs/barrier/TEACHER.md) · [归档轨迹与评分记录](docs/validation/kernel-barrier/report.json)
+
 ## 第十阶段　从一条旧回复到一个错误字节
 
 在项目根目录执行。需要 Python 3.10 以上和标准库，Windows 可用 `python`。两个输出目录应事先不存在。
@@ -48,7 +73,7 @@ python3 -I -B results/w76/verify_witness.py
 
 **协议会不会永远等下去**　[独立的 SPIN 模型](docs/stage10-formal.md)对照了二元组隔离的 3,240 条状态转移，并搜索无限等待路径。可在网页“证据复核”切换服务条件。离线复核读取已保存的 SPIN 记录，重新运行模型检查器需另装 SPIN 与 GCC。
 
-**项目导航**　[第十阶段](docs/stage10.md) · [第九阶段](docs/stage9.md) · [屏障研究](docs/barriers.md) · [第八阶段](docs/stage8.md) · [第七阶段](docs/stage7.md) · [原始证据](docs/validation) · [环境](docs/setup.md)
+**项目导航**　[写屏障内核实验](labs/barrier/README.md) · [第十阶段](docs/stage10.md) · [第九阶段](docs/stage9.md) · [屏障研究](docs/barriers.md) · [第八阶段](docs/stage8.md) · [第七阶段](docs/stage7.md) · [原始证据](docs/validation) · [环境](docs/setup.md)
 
 ## 第九阶段　从日志槽到设备槽位
 
