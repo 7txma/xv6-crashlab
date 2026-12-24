@@ -18,7 +18,6 @@ cd xv6-crashlab
 python3 scripts/baseline.py
 ```
 
-本机已有仓库对应 WSL 路径：/mnt/e/操作系统竞赛/xv6-crashlab 。
 脚本输出 ALL TESTS PASSED，JSON 中 status 为 PASS 即通过。
 失败/超时返回非零退出码，慢机器可加 --timeout 1800。
 脚本保存原始日志及 GCC/QEMU 版本。results 默认不提交。

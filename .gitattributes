@@ -10,3 +10,7 @@ docs/validation/**/*.log text eol=lf
 docs/validation/**/*.json text eol=lf
 docs/validation/**/*.md text eol=lf
 *.gz binary
+
+# Language statistics: the offline pages are build outputs that embed fonts,
+# so they would otherwise outweigh the C and Python sources.
+*.html linguist-generated=true linguist-detectable=false

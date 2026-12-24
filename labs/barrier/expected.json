@@ -1,0 +1,10 @@
+{
+ "c:a": "8ab863be71e466dd5e544be8dec7edcca5bdd84c8a304f2aef8168553517a2a7",
+ "c:a,w:a:24:1": "feebe8fb163a7622475f84d281c3a5d23de8f0135e0edc2396354c880d19be3c",
+ "c:a,w:a:3000:1,w:a:3000:2": "24cf06eeb77507908cf200781d0fec3aa72c69c17cdac3e8fd58ee7fe3d8a4d9",
+ "c:a,a:a:5000:1,a:a:5000:2": "5e9ce6ce8dd564b110d29d5427f3c2c4214f0c457b67d5ac52ae9b4100682790",
+ "c:a,w:a:2000:3,t:a,w:a:1500:4": "8aea58b30ec15affe4ef2ebd5ad3490ed0e3cb0b3b7f8be3e4441acf8d5b7a64",
+ "m:d,c:d/a,w:d/a:5000:1,l:d/a:b,u:d/a": "c9b9acba12412243a56b2aeba08850ea8e513941808a37228e54035b223cdbaf",
+ "c:a,w:a:3000:1+c:b,w:b:3000:2+m:d,c:d/x": "33da92e5832e090ec21d6a8f8493074640902dfb3d132f9773fcfe3d1c78ed53",
+ "c:a,w:a:6000:4,u:a+c:b,w:b:6000:5,t:b": "bf1b009e6c8d0db635a24a758a07ac6721cbf8680969d1ca9cbb8e28f238170f"
+}

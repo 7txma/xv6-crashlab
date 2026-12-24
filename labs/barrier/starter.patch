@@ -1,0 +1,67 @@
+--- a/kernel/defs.h
++++ b/kernel/defs.h
+@@ -180,6 +180,7 @@ void            plic_complete(int);
+ // virtio_disk.c
+ void            virtio_disk_init(void);
+ void            virtio_disk_rw(struct buf *, int);
++void            virtio_disk_flush(void);
+ void            virtio_disk_intr(void);
+ 
+ // number of elements in fixed-size array
+--- a/kernel/log.c
++++ b/kernel/log.c
+@@ -115,6 +115,7 @@ write_head(void)
+   brelse(buf);
+ }
+ 
++// TODO (exercise 3): recovery can lose power too.
+ static void
+ recover_from_log(void)
+ {
+@@ -199,6 +200,8 @@ write_log(void)
+   }
+ }
+ 
++// TODO (exercise 2): once the write cache is volatile, completed writes may
++// reach stable storage in any order. Which orders does recovery rely on?
+ static void
+ commit()
+ {
+--- a/kernel/virtio.h
++++ b/kernel/virtio.h
+@@ -88,6 +88,7 @@ struct virtq_used {
+ 
+ #define VIRTIO_BLK_T_IN  0 // read the disk
+ #define VIRTIO_BLK_T_OUT 1 // write the disk
++#define VIRTIO_BLK_T_FLUSH 4 // make completed writes durable
+ 
+ // the format of the first descriptor in a disk request.
+ // to be followed by two more descriptors containing
+--- a/kernel/virtio_disk.c
++++ b/kernel/virtio_disk.c
+@@ -86,6 +86,8 @@ virtio_disk_init(void)
+   uint64 features = *R(VIRTIO_MMIO_DEVICE_FEATURES);
+   features &= ~(1 << VIRTIO_BLK_F_RO);
+   features &= ~(1 << VIRTIO_BLK_F_SCSI);
++  // TODO (exercise 1): xv6 declines this feature, so the device writes
++  // through its cache and flushes after every single block.
+   features &= ~(1 << VIRTIO_BLK_F_FLUSH);
+   features &= ~(1 << VIRTIO_BLK_F_CONFIG_WCE);
+   features &= ~(1 << VIRTIO_BLK_F_MQ);
+@@ -297,6 +299,16 @@ virtio_disk_rw(struct buf *b, int write)
+   release(&disk.vdisk_lock);
+ }
+ 
++// Write barrier. Must return only once every write that completed before
++// the call is on stable storage.
++void
++virtio_disk_flush(void)
++{
++  // TODO (exercise 1): send one VIRTIO_BLK_T_FLUSH request and wait for it.
++  // It has no data block and no struct buf, so think about what
++  // virtio_disk_intr() should wake up.
++}
++
+ void
+ virtio_disk_intr()
+ {

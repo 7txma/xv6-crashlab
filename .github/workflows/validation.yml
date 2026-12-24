@@ -30,6 +30,7 @@ jobs:
       - run: python scripts/stage7.py verify results/stage7/evidence.zip
       - run: python scripts/stage8.py replay docs/validation/stage8-20261218
       - run: python scripts/barriers.py docs/validation/stage8-20261218 --verify
+      - run: python scripts/barrier_lab.py replay docs/validation/kernel-barrier
       - run: python scripts/stage9.py replay docs/validation/stage9-hotplug
       - run: python scripts/stage9_lab.py results/io-lab
       - run: python -m unittest discover -s scripts -p 'test_stage9*.py' -v
@@ -62,6 +63,7 @@ jobs:
       - run: python3 scripts/stage8.py run --depth 2 --random 20 --archive results/fresh-stage8
       - run: python3 scripts/stage8.py render results/fresh-stage8
       - run: python3 scripts/stage8.py replay results/fresh-stage8
+      - run: python3 scripts/barrier_lab.py export results/fresh-barrier-lab --check
       - run: python3 scripts/stage10.py capture --jobs 2 --out results/fresh-stage10
       - run: python3 scripts/stage10.py gate --jobs 2 --out results/fresh-gate
       - run: python3 scripts/stage10.py powercut --jobs 2 --out results/fresh-powercut
